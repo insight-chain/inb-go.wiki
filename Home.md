@@ -3,6 +3,8 @@ Welcome to the inb-go wiki!
 
 
 
+
+
 ## Management APIs
 
 To offer these APIs over the Ginb RPC endpoints, please specify them with the `--${interface}api`
@@ -91,31 +93,19 @@ extra management API namespaces:
 
 | [admin](#admin)              | [miner](#miner)                     | [personal](#personal)                    | [inb](#inb)          | [vdops](#vdpos)          |[txpool](#txpool)          |
 | :--------------------------- | :---------------------------------- | :--------------------------------------- | :------------------------- | :------------------------- | :------------------------- |
-| [addPeer](#admin_addpeer)    | [setExtra](#miner_setextra)         | [ecRecover](#personal_ecrecover)         | [accounts](#accounts) | [getSnapshot](#getSnapshot) |[content](#txpool_content) |
-| [datadir](#datadir)          | [setGasPrice](#miner_setgasprice)   | [importRawKey](#personal_importrawkey)   | [getBalance](#getBalance) | [getSuperNodesInfo](#getSuperNodesInfo) | [inspect](#txpool_inspect) |
-| [nodeInfo](#admin_nodeinfo)  | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [getBlockTransactionCountByHash](#getBlockTransactionCountByHash)   |                                      | [status](#txpool_status)   |
-| [peers](#admin_peers)        | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     | [mortgageNet](#mortgageNet)   |                       |                           |
-| [setSolc](#admin_setcolc)    | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       | [unmortgageNet](#unmortgageNet)   |                        |                           |
-| [startRPC](#admin_startrpc)  | [setInberbase](#miner_setinberbase) | [unlockAccount](#personal_unlockaccount) | [sendTransaction](#sendTransaction)   |                          |                            |
-| [startWS](#admin_startws)    |                                     |                                          | [sendVote](#sendVote)  |                          |                        |
-| [stopRPC](#admin_stoprpc)    |                                     | [sign](#personal_sign)                   | [getBlock](#getBlock)  |                          |                           |
+| [addPeer](#admin_addpeer)    | [setExtra](#miner_setextra)         | [ecRecover](#personal_ecrecover)         | [accounts](#inb_accounts) | [getSnapshot](#vdpos_getSnapshot) |[content](#txpool_content) |
+| [datadir](#datadir)          | [setGasPrice](#miner_setgasprice)   | [importRawKey](#personal_importrawkey)   | [getBalance](#inb_getBalance) | [getSuperNodesInfo](#vdpos_getSuperNodesInfo) | [inspect](#txpool_inspect) |
+| [nodeInfo](#admin_nodeinfo)  | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [getBlockTransactionCountByHash](#inb_getBlockTransactionCountByHash)   |                                      | [status](#txpool_status)   |
+| [peers](#admin_peers)        | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     | [mortgageNet](#inb_mortgageNet)   |                       |                           |
+| [setSolc](#admin_setcolc)    | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       | [unmortgageNet](#inb_unmortgageNet)   |                        |                           |
+| [startRPC](#admin_startrpc)  | [setInberbase](#miner_setinberbase) | [unlockAccount](#personal_unlockaccount) | [sendTransaction](#inb_sendTransaction)   |                          |                            |
+| [startWS](#admin_startws)    |                                     | [sign](#personal_sign)                | [sendVote](#inb_sendVote)  |                          |                        |
+| [stopRPC](#admin_stoprpc)    |                                     | | [getBlock](#inb_getBlock)              |                          |                           |
 | [stopWS](#admin_stopws)      |                                     |                                          |                         |                         |                           |
 |                              |                                     |                                          |                          |                           |                            |
 |                              |                                     |                                          |                         |                          |                           |
 |                              |                                     |                                          |                          |                          |                            |
-|                              |                                     |                                          |                           |                          |                            |
-|                              |                                     |                                          |                          |                          |                           |
-|                              |                                     |                                          |                          |                          |                           |
-|                              |                                     |                                          |                         |                         |                            |
-|                              |                                     |                                          |                          |                           |                            |
-|                              |                                     |                                          |                          |                          |                           |
-|                              |                                     |                                          |                          |                          |                            |
-|                              |                                     |                                          |                         |                          |                            |
-|                              |                                     |                                          |                         |                          |                           |
-|                              |                                     |                                          |                            |                            |                            |
-|                              |                                     |                                          |                            |                            |                            |
-|                              |                                     |                                          |                            |                           |                           |
-|                              |                                     |                                          |
+
 
 ## Admin
 
