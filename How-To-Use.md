@@ -40,7 +40,7 @@ Value: number of inbs to be mortgaged
 Data: represents that this is a mortgage operation  
 
 
-### Inb_sendTransaction
+## SendTransaction
 
 
 Parameters
@@ -85,7 +85,7 @@ information:
 10.Data provide some other K-V information if you want to store，attributes are separated by `-` and key and value are separated by `/` 
 
 
-### Inb_sendVote
+## SendVote
 
 
 Vote to a node. When a node has enough votes, the node becomes a super-node.
