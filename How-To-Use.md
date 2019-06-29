@@ -123,3 +123,43 @@ Value: number of inbs to be ummortgaged
 Data: represents that this is a unmortgage operation  
 
 
+
+
+
+## queryAccoutInfo
+
+
+Get information about current account including balance, net, etc.
+ 
+| Client    | Method invocation                                                          |
+| :-------: | -------------------------------------------------------------------------- |
+| Console   | `inb_getAccountInfo(address)`                    |
+| RPC       | `{"method": "inb_getAccountInfo", "params": [string]}` |
+
+### Examples
+
+``` javascript
+> inb_getAccountInfo("0x03fe99b42106a7532ff55babcda0bfa227e8b553")
+
+{
+  Balance: 2.071136478944698e+21,
+  CodeHash: "xdJGAYb3IzySfn2y3McDwOUAtlPKgic7e/rYBF2FpHA=",
+  Nonce: 5,
+  Resources: {
+    CPU: {
+      MortgagteINB: 0,
+      Usableness: 0,
+      Used: 0
+    },
+    Date: "",
+    NET: {
+      MortgagteINB: 25105000000000,
+      Usableness: 3000000000,
+      Used: 80800000
+    }
+  },
+  Root: "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+}
+
+```
+
