@@ -97,7 +97,7 @@ extra management API namespaces:
 | [datadir](#datadir)          | [setGasPrice](#miner_setgasprice)   | [importRawKey](#personal_importrawkey)   | [getBalance](#inb_getBalance) | [getSuperNodesInfo](#vdpos_getSuperNodesInfo) | [inspect](#txpool_inspect) |
 | [nodeInfo](#admin_nodeinfo)  | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [getBlockTransactionCountByHash](#inb_getBlockTransactionCountByHash)   |                                      | [status](#txpool_status)   |
 | [peers](#admin_peers)        | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     | [mortgageNet](#inb_mortgageNet)   |                       |                           |
-| [setSolc](#admin_setcolc)    | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       | [unmortgageNet](#inb_unmortgageNet)   |                        |                           |
+| [setSolc](#admin_setcolc)    | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       | [unMortgageNet](#inb_unMortgageNet)   |                        |                           |
 | [startRPC](#admin_startrpc)  | [setInberbase](#miner_setinberbase) | [unlockAccount](#personal_unlockaccount) | [sendTransaction](#inb_sendTransaction)   |                          |                            |
 | [startWS](#admin_startws)    |                                     | [sign](#personal_sign)                | [sendVote](#inb_sendVote)  |                          |                        |
 | [stopRPC](#admin_stoprpc)    |                                     | | [getBlock](#inb_getBlock)              |                          |                           |
@@ -658,20 +658,20 @@ Mortgage inb as equivalent net resources for transfer consumption.
 ```
 
 
-### Inb_unmortgageNet
+### Inb_unMortgageNet
 
 Return the remaining net to inb at the current exchange rate.
  
 | Client    | Method invocation                                        |
 | :-------: | -------------------------------------------------------- |
-| Console   | `inb.unmortgageNet(own_address,own_address,value,function)`                          |
-| RPC       | `{"method": "inb.unmortgageNet", "params": [string,string,int,func]}` |
+| Console   | `inb.unMortgageNet(own_address,own_address,value,function)`                          |
+| RPC       | `{"method": "inb.unMortgageNet", "params": [string,string,int,func]}` |
 
 
 #### Example
 
 ``` javascript
-> inb.unmortgageNet({from:"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238",to:"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238",value:"100000000000",data:web3.toHex("unmortgageNet")})
+> inb.unMortgageNet({from:"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238",to:"0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238",value:"100000000000",data:web3.toHex("unmortgageNet")})
 ```
 
 ### Inb_sendTransaction
