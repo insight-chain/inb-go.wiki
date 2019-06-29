@@ -98,7 +98,7 @@ Vote to a node. When a node has enough votes, the node becomes a super-node.
 #### Examples
 
 ``` javascript
-> inb_sendVote({from:"51d600ad305f7153f8669d54ce22edefc0d5d424",to:"aeba8091e4da4b4c83e894892de946cc2aa968ee",value:0,data:web3.toHex("inb:1:event:vote")})
+> inb.sendVote({from:"51d600ad305f7153f8669d54ce22edefc0d5d424",to:"aeba8091e4da4b4c83e894892de946cc2aa968ee",value:0,data:web3.toHex("inb:1:event:vote")})
 ```
 
 
