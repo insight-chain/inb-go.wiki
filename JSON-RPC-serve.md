@@ -93,16 +93,16 @@ extra management API namespaces:
 
 | [admin](#admin)              | [miner](#miner)                     | [personal](#personal)                    | [inb](#inb)          | [vdops](#vdpos)          |[txpool](#txpool)          |
 | :--------------------------- | :---------------------------------- | :--------------------------------------- | :------------------------- | :------------------------- | :------------------------- |
-| [addPeer](#admin_addpeer)    | [setExtra](#miner_setextra)         | [ecRecover](#personal_ecrecover)         | [accounts](#inb_accounts) | [getSnapshot](#vdpos_getSnapshot) |[content](#txpool_content) |
-| [datadir](#datadir)          | [setGasPrice](#miner_setgasprice)   | [importRawKey](#personal_importrawkey)   | [getBalance](#inb_getBalance) | [getSuperNodesInfo](#vdpos_getSuperNodesInfo) | [inspect](#txpool_inspect) |
-| [nodeInfo](#admin_nodeinfo)  | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [getBlockTransactionCountByHash](#inb_getBlockTransactionCountByHash)   |                                      | [status](#txpool_status)   |
-| [peers](#admin_peers)        | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     | [mortgageNet](#inb_mortgageNet)   |                       |                           |
-| [setSolc](#admin_setcolc)    | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       | [unMortgageNet](#inb_unMortgageNet)   |                        |                           |
-| [startRPC](#admin_startrpc)  | [setInberbase](#miner_setinberbase) | [unlockAccount](#personal_unlockaccount) | [sendTransaction](#inb_sendTransaction)   |                          |                            |
-| [startWS](#admin_startws)    |                                     | [sign](#personal_sign)                | [sendVote](#inb_sendVote)  |                          |                        |
-| [stopRPC](#admin_stoprpc)    |                                     | | [getBlock](#inb_getBlock)              |                          |                           |
-| [stopWS](#admin_stopws)      |                                     |                                          |                         |                         |                           |
-|                              |                                     |                                          |                          |                           |                            |
+| [addPeer](#admin_addpeer)    | [setExtra](#miner_setextra)         | [ecRecover](#personal_ecrecover)         | [accounts](#inb_accounts) | [getSnapshot](#vdpos_getsnapshot) |[content](#txpool_content) |
+| [datadir](#datadir)          | [setGasPrice](#miner_setgasprice)   | [importRawKey](#personal_importrawkey)   | [getBalance](#inb_getbalance) | [getSuperNodesInfo](#vdpos_getsupernodesinfo) | [inspect](#txpool_inspect) |
+| [nodeInfo](#admin_nodeinfo)  | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [getBlockTransactionCountByHash](#inb_getblocktransactioncountbyhash)   |                                      | [status](#txpool_status)   |
+| [peers](#admin_peers)        | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     | [mortgageNet](#inb_mortgagenet)   |                       |                           |
+| [setSolc](#admin_setcolc)    | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       | [unMortgageNet](#inb_unmortgagenet)   |                        |                           |
+| [startRPC](#admin_startrpc)  | [setInberbase](#miner_setinberbase) | [unlockAccount](#personal_unlockaccount) | [sendTransaction](#inb_sendtransaction)   |                          |                            |
+| [startWS](#admin_startws)    |                                     | [sign](#personal_sign)                   | [sendVote](#inb_sendvote)  |                          |                        |
+| [stopRPC](#admin_stoprpc)    |                                     |                                          |  [getBlock](#inb_getblock)     |                           |
+| [stopWS](#admin_stopws)      |                                     |                                          |  [getAccountInfo](#inb_getaccountinfo)  |                         |                           |
+|                              |                                     |                                          |                                 |                           |                            |
 |                              |                                     |                                          |                         |                          |                           |
 |                              |                                     |                                          |                          |                          |                            |
 
@@ -775,6 +775,42 @@ Returns information about a block by hash.
 }
 ```
 
+### Inb_getAccountInfo
+
+
+Get information about current account including balance, net, etc.
+ 
+| Client    | Method invocation                                                          |
+| :-------: | -------------------------------------------------------------------------- |
+| Console   | `inb_getAccountInfo(address)`                    |
+| RPC       | `{"method": "inb_getAccountInfo", "params": [string]}` |
+
+#### Examples
+
+``` javascript
+> inb_getAccountInfo("0x03fe99b42106a7532ff55babcda0bfa227e8b553")
+
+{
+  Balance: 2.071136478944698e+21,
+  CodeHash: "xdJGAYb3IzySfn2y3McDwOUAtlPKgic7e/rYBF2FpHA=",
+  Nonce: 5,
+  Resources: {
+    CPU: {
+      MortgagteINB: 0,
+      Usableness: 0,
+      Used: 0
+    },
+    Date: "",
+    NET: {
+      MortgagteINB: 25105000000000,
+      Usableness: 3000000000,
+      Used: 80800000
+    }
+  },
+  Root: "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+}
+
+```
 
 
 
