@@ -1,9 +1,9 @@
 Before doing so, make sure you have read about [Get Starting](https://github.com/insight-chain/inb-go/wiki/Get-Starting)  and know how to join the inb network or create a private chain
 
-##  Create your own account and make sure have enough inb
+##  Create your own account and make sure have enough INB
 
 
-When you are in an inb network, you need an inb account of your own
+When you are in an INB network, you need an INB account of your own
 ```shell
 > personal.newAccount()
 Passphrase: 
@@ -12,17 +12,17 @@ Repeat passphrase:
 ```
 
 If you already have your own account and private key, you can skip this step.   
- Note that the inb network is also compatible with the Ethereum net address and private key
+ Note that the INB network is also compatible with the Ethereum net address and private key
 
 
 
-If this is a super node, you can wait for him to mine and get a reward to make sure there are enough inbs in the account. 
-Or you can refer to [configuring the genesis.json](https://github.com/insight-chain/inb-go/wiki/Get-Starting) file to have inb in your account at network startup
+If this is a super node, you can wait for him to mine and get a reward to make sure there are enough INB in the account. 
+Or you can refer to [configuring the genesis.json](https://github.com/insight-chain/inb-go/wiki/Get-Starting) file to have INB in your account at network startup
 
 
 ##  mortgage
-Mortgage inb as equivalent net resources for transfer consumption.  
-When your account gets net, you can trade. Every operation consumes net. When it's exhausted, you can't trade unless you mortgage inb again, or you can wait for the next   natural day, all of your mortgaged inbs will recalculate the net replenishment to your account at the current exchange rate.  
+Mortgage INB as equivalent net resources for transfer consumption.  
+When your account gets net, you can trade. Every operation consumes net. When it's exhausted, you can't trade unless you mortgage INB again, or you can wait for the next   natural day, all of your mortgaged INB will recalculate the net replenishment to your account at the current exchange rate.  
 
 
 
@@ -35,8 +35,8 @@ When your account gets net, you can trade. Every operation consumes net. When it
 ```
 
 Parameters:  
-From and to are both own mortgage account and guarantee that they have enough inb  
-Value: number of inbs to be mortgaged  
+From and to are both own mortgage account and guarantee that they have enough INB  
+Value: number of INB to be mortgaged  
 Data: represents that this is a mortgage operation  
 
 
@@ -106,7 +106,7 @@ Vote to a node. When a node has enough votes, the node becomes a super-node.
 
 
 ## unMortgageNet
-Unmortgage will return your mortgaged inb to you and withdraw the corresponding net 
+Unmortgage will return your mortgaged INB to you and withdraw the corresponding net 
 
 
 ### example
@@ -119,7 +119,7 @@ Unmortgage will return your mortgaged inb to you and withdraw the corresponding 
 
 Parameters:  
 From and to are both own unmortgage account and guarantee that they have enough net  
-Value: number of inbs to be ummortgaged  
+Value: number of INB to be ummortgaged  
 Data: represents that this is a unmortgage operation  
 
 
