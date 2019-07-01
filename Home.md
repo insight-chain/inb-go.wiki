@@ -1,7 +1,7 @@
 Welcome to the inb-go wiki!
  
-[Geting Sarted](https://github.com/insight-chain/inb-go/wiki/Geting-Started) 
+[Get Sarting](https://github.com/insight-chain/inb-go/wiki/Get-Starting) 
 
-[JSON RPC server](https://github.com/insight-chain/inb-go/wiki/JSON-RPC-server) 
+[JSON RPC serve](https://github.com/insight-chain/inb-go/wiki/JSON-RPC-serve) 
 
 [How To Use](https://github.com/insight-chain/inb-go/wiki/How-To-Use) 
