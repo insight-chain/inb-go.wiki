@@ -1,4 +1,4 @@
-Welcome to the inb-go wiki!
+Welcome to the INB-GO wiki!
 
 
 
@@ -7,7 +7,7 @@ Welcome to the inb-go wiki!
 
 ## Management APIs
 
-To offer these APIs over the Ginb RPC endpoints, please specify them with the `--${interface}api`
+To offer these APIs over the GINB RPC endpoints, please specify them with the `--${interface}api`
 command line argument (where `${interface}` can be `rpc` for the HTTP endpoint, `ws` for the WebSocket
 endpoint and `ipc` for the unix socket (Unix) or named pipe (Windows) endpoint).
 
@@ -20,7 +20,7 @@ The HTTP RPC interface must be explicitly enabled using the `--rpc` flag.
 
 Please note, offering an API over the HTTP (`rpc`) or WebSocket (`ws`) interfaces will give everyone
 access to the APIs who can access this interface (DApps, browser tabs, etc). Be careful which APIs
-you enable. By default Ginb enables all APIs over the IPC (`ipc`) interface and only the `db`, `inb`,
+you enable. By default GiINB enables all APIs over the IPC (`ipc`) interface and only the `db`, `inb`,
 `net` and `web3` APIs over the HTTP and WebSocket interfaces.
 
 To determine which APIs an interface provides, the `modules` JSON-RPC method can be invoked. For
@@ -79,11 +79,11 @@ With the number of THREADS as an arguments:
 
 ## List of management APIs
 
-Beside the officially exposed DApp API namespaces (`inb`, `shh`, `web3`), Ginb provides the following
+Beside the officially exposed DApp API namespaces (`inb`, `shh`, `web3`), GINB provides the following
 extra management API namespaces:
 
-* `admin`: Ginb node management
-* `inb`: Ginb main management
+* `admin`: GINB node management
+* `inb`: GINB main management
 * `vdpos`: Consensus management
 * `miner`: Miner and DAG management
 * `personal`: Account management
@@ -110,7 +110,7 @@ extra management API namespaces:
 ## Admin
 
 The `admin` API gives you access to several non-standard RPC methods, which will allow you to have
-a fine grained control over your Ginb instance, including but not limited to network peer and RPC
+a fine grained control over your GINB instance, including but not limited to network peer and RPC
 endpoint management.
 
 ### admin_addPeer
@@ -137,7 +137,7 @@ true
 
 ### admin_datadir
 
-The `datadir` administrative property can be queried for the absolute path the running Ginb node
+The `datadir` administrative property can be queried for the absolute path the running GINB node
 currently uses to store all its databases.
 
 | Client  | Method invocation                 |
@@ -156,7 +156,7 @@ currently uses to store all its databases.
 ### admin_nodeInfo
 
 The `nodeInfo` administrative property can be queried for all the information known about the running
-Ginb node at the networking granularity. These include general information about the node itself as a
+GINB node at the networking granularity. These include general information about the node itself as a
 participant of the [ÐΞVp2p](https://github.com/ethereum/wiki/wiki/%C3%90%CE%9EVp2p-Wire-Protocol) P2P
 overlay protocol, as well as specialized information added by each of the running application protocols
 (e.g. `inb`, `les`, `shh`, `bzz`).
@@ -196,8 +196,7 @@ overlay protocol, as well as specialized information added by each of the runnin
 
 The `peers` administrative property can be queried for all the information known about the connected
 remote nodes at the networking granularity. These include general information about the nodes themselves
-as participants of the [ÐΞVp2p](https://github.com/ethereum/wiki/wiki/%C3%90%CE%9EVp2p-Wire-Protocol)
-P2P overlay protocol, as well as specialized information added by each of the running application
+as participants of the P2P overlay protocol, as well as specialized information added by each of the running application
 protocols (e.g. `inb`, `les`, `shh`, `bzz`).
 
 | Client  | Method invocation                        |
@@ -250,7 +249,7 @@ invoking the `inb_compileSolidity` RPC method. The Solidity compiler path defaul
 if not set, so you only need to change it for using a non-standard compiler location.
 
 The method accepts an absolute path to the Solidity compiler to use (specifying a relative path
-would depend on the current – to the user unknown – working directory of Ginb), and returns the
+would depend on the current – to the user unknown – working directory of GINB), and returns the
 version string reported by `solc --version`.
 
 | Client  | Method invocation                               |
@@ -273,7 +272,7 @@ API webserver to handle client requests. All the parameters are optional:
 
 * `host`: network interface to open the listener socket on (defaults to `"localhost"`)
 * `port`: network port to open the listener socket on (defaults to `8545`)
-* `cors`: [cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) header to use (defaults to `""`)
+* `cors`: cross-origin resource sharing header to use (defaults to `""`)
 * `apis`: API modules to offer over this interface (defaults to `"inb,net,web3"`)
 
 The method returns a boolean flag specifying whether the HTTP RPC listener was opened or not. Please note, only one HTTP endpoint is allowed to be active at any time.
@@ -298,7 +297,7 @@ API webserver to handle client requests. All the parameters are optional:
 
 * `host`: network interface to open the listener socket on (defaults to `"localhost"`)
 * `port`: network port to open the listener socket on (defaults to `8546`)
-* `cors`: [cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) header to use (defaults to `""`)
+* `cors`: cross-origin resource sharing header to use (defaults to `""`)
 * `apis`: API modules to offer over this interface (defaults to `"inb,net,web3"`)
 
 The method returns a boolean flag specifying whether the WebSocket RPC listener was opened or not. Please note, only one WebSocket endpoint is allowed to be active at any time.
@@ -463,7 +462,7 @@ Generates a new private key and stores it in the key store directory.
 The key file is encrypted with the given passphrase.
 Returns the address of the new account.
 
-At the ginb console, `newAccount` will prompt for a passphrase when 
+At the GINB console, `newAccount` will prompt for a passphrase when 
 it is not supplied as the argument.
 
 | Client    | Method invocation                                       |
@@ -497,7 +496,7 @@ the passphrase interactively.
 
 The unencrypted key will be held in memory until the unlock duration expires.
 If the unlock duration defaults to 300 seconds. An explicit duration
-of zero seconds unlocks the key until ginb exits.
+of zero seconds unlocks the key until GINB exits.
 
 The account can be used with `inb_sign` and `inb_sendTransaction` while it is unlocked.
  
@@ -574,9 +573,9 @@ See ecRecover to verify the signature.
 "0x9b2055d370f73ec7d8a03e965129118dc8f5bf83"
 ```
 
-## Inb
+## INB
 
-The inb API manages main functions.
+The INB API manages main functions.
 
 ### Inb_accounts
 
