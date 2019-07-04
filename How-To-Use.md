@@ -1,4 +1,4 @@
-Before doing so, make sure you have read about [Get Starting](https://github.com/insight-chain/inb-go/wiki/Get-Starting)  and know how to join the inb network or create a private chain
+Before doing so, make sure you have read about [Geting Started](https://github.com/insight-chain/inb-go/wiki/Geting-Started)  and know how to join the inb network or create a private chain
 
 ##  Create your own account and make sure have enough INB
 
