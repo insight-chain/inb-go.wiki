@@ -51,83 +51,185 @@ Data provide some other K-V information if you want to store
 
 ```json
 {
-  "config": {
-    "chainId": 891,
-    "homesteadBlock": 0,
-    "eip155Block": 0,
-    "eip158Block": 0,
-    "byzantiumBlock": 0,
-    "vdpos": {
-      "period": 3,
-      "signerPeriod": 3,
-      "signerBlocks": 6,
-      "epoch": 201600,
-      "maxSignersCount": 21, 
-      "minVoterBalance": 1000000000000000000,
-      "genesisTimestamp": 1561544470,
-      "signers": [
-        "0x891b2388ce73356917b21ca54f3039cbdfc29313",
-        "0x4643ce2d6d4fe02e2b57070806364dde9eb8cac9",
-        "0x230cf5081833c4f16e69e102ea00a4583a33cb11"
-      ],
-  "enodes":[
-            {"address":"0x891b2388ce73356917b21ca54f3039cbdfc29313",
-            "id":"327d1a41974ad0a672d9b3dcfada5a934b4c21207e95a40d534bde44c2f7b39c4f10dda7a7bc060c00868a77b522878ab960dff2f23f463616736a1e6e39ea93",
-            "ip":"192.168.1.181",
-            "port":"30001",
-            "name":"inb",
-            "nation":"China",
-            "city":"beijing",
-            "image":"www.image.com",
-            "website":"www.insightchain.io",
-            "email":"insightchain@xx.com",
-            "data":"{\"hobby\":\"money\",\"age\":\"21\"}"},
-
-            {"address":"0x891b2388ce73356917b21ca54f3039cbdfc29313",
-            "id":"327d1a41974ad0a672d9b3dcfada5a934b4c21207e95a40d534bde44c2f7b39c4f10dda7a7bc060c00868a77b522878ab960dff2f23f463616736a1e6e39ea93",
-            "ip":"192.168.1.181",
-            "port":"30001",
-            "name":"inb",
-            "nation":"China",
-            "city":"beijing",
-            "image":"www.image.com",
-            "website":"www.insightchain.io",
-            "email":"insightchain@xx.com",
-            "data":"{\"hobby\":\"money\",\"age\":\"21\"}"},
-
-            {"address":"0x891b2388ce73356917b21ca54f3039cbdfc29313",
-            "id":"327d1a41974ad0a672d9b3dcfada5a934b4c21207e95a40d534bde44c2f7b39c4f10dda7a7bc060c00868a77b522878ab960dff2f23f463616736a1e6e39ea93",
-            "ip":"192.168.1.181",
-            "port":"30001",
-            "name":"inb",
-            "nation":"China",
-            "city":"beijing",
-            "image":"www.image.com",
-            "website":"www.insightchain.io",
-            "email":"insightchain@xx.com",
-            "data":"{\"hobby\":\"money\",\"age\":\"21\"}"},
-]
-}
-  },
-  "coinbase": "0x0000000000000000000000000000000000000000",
-  "difficulty": "0x1",
-  "extraData": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-  "gasLimit": "0x2fefd8",
-  "nonce": "0x0",
-  "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-  "timestamp": "0x00",
-  "alloc": {
-    "891b2388ce73356917b21ca54f3039cbdfc29313": {
-      "balance": "0"
+    "config":{
+        "chainId":891,
+        "homesteadBlock":0,
+        "eip155Block":0,
+        "eip158Block":0,
+        "byzantiumBlock":0,
+        "vdpos":{
+            "period":2,
+            "signerPeriod":2,
+            "signerBlocks":6,
+            "loopCntRecalculate":5,
+            "maxSignersCount":2,
+            "genesisTimestamp":1567172325,
+            "signers":[
+                "0x954204e369e35950a64b11e717429903b9126bdd",
+                "0x9587ca9a08d2cc0d26856658a6dc00307fbd04d7"
+            ],
+            "enodes":[
+                {
+                    "address":"0x954204e369e35950a64b11e717429903b9126bdd",
+                    "id":"40f5c7b507aa0630f18fbc93ea5ebbb6d10a1500a1927beaa67f64d23e7819b18ea6811c08027b78fdb3b3941f1ab4714cf0368390448f77fe6c45018c810b2f",
+                    "ip":"192.168.1.118",
+                    "port":"30001",
+                    "rewardAccount":"0x954204e369e35950a64b11e717429903b9126bd0",
+                    "name":"inb1",
+                    "nation":"China",
+                    "image":"www.image.com",
+                    "website":"www.insightchain.io",
+                    "email":"insightchain@xx.com"
+                },
+                {
+                    "address":"0x9587ca9a08d2cc0d26856658a6dc00307fbd04d7",
+                    "id":"94e575d18276ceb679394adaf8af2db1a35efc2577c5344b27f92dc424bbf570e5aeb2de0392f83d80a97b3b65cb002630f04377e13ab7042c2f36ec54cdc4e6",
+                    "ip":"192.168.1.118",
+                    "port":"30002",
+                    "name":"inb2",
+                    "nation":"Japan",
+                    "image":"www.image.com",
+                    "website":"www.insightchain.io",
+                    "email":"insightchain@xx.com"
+                },
+                {
+                    "address":"0x9587ca9a08d2cc0d26856658a6dc00307fbd04d2",
+                    "id":"d1128842977e039c8758d2a51ed1da441e76a7b7de22d5b639bf6274c8affbfa08d73f7844a758d02c413a3877c6c1e002b9d86d3373e72c453c6b93742c653e",
+                    "ip":"192.168.1.107",
+                    "port":"30003",
+                    "name":"inb3",
+                    "nation":"USA",
+                    "image":"www.image.com",
+                    "website":"www.insightchain.io",
+                    "email":"insightchain@xx.com"
+                }
+            ]
+        }
     },
-    "4643ce2d6d4fe02e2b57070806364dde9eb8cac9": {
-      "balance": "0"
+    "coinbase":"0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113",
+    "difficulty":"0x1",
+    "extraData":"0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "resLimit":"0x5d6926e5",
+    "nonce":"0x0",
+    "mixHash":"0x0000000000000000000000000000000000000000000000000000000000000000",
+    "parentHash":"0x0000000000000000000000000000000000000000000000000000000000000000",
+    "timestamp":"0x5d68fc3d",
+    "alloc":{
+        "0x954204e369e35950a64b11e717429903b9126bdd":{
+            "balance":"100000000000000"
+        },
+        "0x9587ca9a08d2cc0d26856658a6dc00307fbd04d7":{
+            "balance":"100000000000000"
+        },
+        "9590000000000000000000000000000000000000":{
+            "balance":"499100000000000"
+        },
+        "9511000000000000000000000000000000000000":{
+            "balance":"20000000000000"
+        },
+        "9513100000000000000000000000000000000000":{
+            "balance":"20000000000000"
+        },
+        "9513300000000000000000000000000000000000":{
+            "balance":"100000000000000"
+        },
+        "9513500000000000000000000000000000000000":{
+            "balance":"20000000000000"
+        },
+        "9515000000000000000000000000000000000000":{
+            "balance":"20000000000000"
+        },
+        "9517100000000000000000000000000000000000":{
+            "balance":"14000000000000"
+        },
+        "9517300000000000000000000000000000000000":{
+            "balance":"6000000000000"
+        },
+        "0x9523099a2b0fff0147d44fc83247e3073c2ca422":{
+            "balance":"300900000000000"
+        },
+        "0x9529e10ae8188b5c3dac285e4f449756f96fc9c0":{
+            "balance":"300900000000000"
+        }
     },
-    "230cf5081833c4f16e69e102ea00a4583a33cb11": {
-      "balance": "0"
+    "SpecialConsensus":{
+        "molecule":90,
+        "denominator":100,
+        "specialNumber":[
+            {
+                "number":63072000
+            },
+            {
+                "number":126144000
+            },
+            {
+                "number":189216000
+            },
+            {
+                "number":252288000
+            },
+            {
+                "number":315360000
+            },
+            {
+                "number":378432000
+            },
+            {
+                "number":441504000
+            },
+            {
+                "number":504576000
+            },
+            {
+                "number":567648000
+            },
+            {
+                "number":630720000
+            },
+            {
+                "number":693792000
+            }
+        ],
+        "specialConsensusAddress":[
+            {
+                "specialType":110,
+                "address":"0x9511000000000000000000000000000000000000",
+                "toAddress":"0x9563ac25412fc6254a7a3f02ff3246c09f039a45"
+            },
+            {
+                "specialType":131,
+                "address":"0x9513100000000000000000000000000000000000"
+            },
+            {
+                "specialType":133,
+                "address":"0x9513300000000000000000000000000000000000"
+            },
+            {
+                "specialType":135,
+                "address":"0x9513500000000000000000000000000000000000",
+                "toAddress":"0x9513510000000000000000000000000000000000"
+            },
+            {
+                "specialType":150,
+                "address":"0x9515000000000000000000000000000000000000",
+                "toAddress":"0x95cd4c0bf6b5f95ed9139aa7c2f213c44e2fd4fe"
+            },
+            {
+                "specialType":171,
+                "address":"0x9517100000000000000000000000000000000000",
+                "toAddress":"0x9517110000000000000000000000000000000000"
+            },
+            {
+                "specialType":173,
+                "address":"0x9517300000000000000000000000000000000000",
+                "toAddress":"0x9515febf9b7f96db00685ec70dc23370741db6c0"
+            },
+            {
+                "specialType":900,
+                "address":"0x9590000000000000000000000000000000000000"
+            }
+        ]
     }
-  }
 }
 ```
 Vdpos is necessary. Period represents the number of seconds between blocks, signerPeriod represents the number of seconds blocks between two super nodes, signerBlocks represents the number of packaged blocks per super node, epoch represents the interval between emptying voting information and re-voting, and maxSignersCount represents the maximum number of super nodes.
@@ -249,63 +351,59 @@ aware of and agree upon. This consists of a small JSON file (e.g. call it `genes
 
 ```json
 {
-  "config": {
-    "chainId": 891,
-    "homesteadBlock": 0,
-    "eip155Block": 0,
-    "eip158Block": 0,
-    "byzantiumBlock": 0,
-    "vdpos": {
-      "period": 3,
-      "signerPeriod": 3,
-      "signerBlocks": 6,
-      "epoch": 201600,
-      "maxSignersCount": 21, 
-      "minVoterBalance": 1000000000000000000,
-      "genesisTimestamp": 1561544470,
-      "signers": [
-        "0x891b2388ce73356917b21ca54f3039cbdfc29313",
-        "0x4643ce2d6d4fe02e2b57070806364dde9eb8cac9",
-        "0x230cf5081833c4f16e69e102ea00a4583a33cb11"
-      ],
-  "enodes":[
-            {"address":"0x891b2388ce73356917b21ca54f3039cbdfc29313",
-            "id":"327d1a41974ad0a672d9b3dcfada5a934b4c21207e95a40d534bde44c2f7b39c4f10dda7a7bc060c00868a77b522878ab960dff2f23f463616736a1e6e39ea93",
-            "ip":"192.168.1.181",
-            "port":"30001",
-            "name":"inb",
-            "nation":"China",
-            "city":"beijing",
-            "image":"www.image.com",
-            "website":"www.insightchain.io",
-            "email":"insightchain@xx.com",
-            "data":"{\"hobby\":\"money\",\"age\":\"21\"}"},
-
-            {"address":"0x891b2388ce73356917b21ca54f3039cbdfc29313",
-            "id":"327d1a41974ad0a672d9b3dcfada5a934b4c21207e95a40d534bde44c2f7b39c4f10dda7a7bc060c00868a77b522878ab960dff2f23f463616736a1e6e39ea93",
-            "ip":"192.168.1.181",
-            "port":"30001",
-            "name":"inb",
-            "nation":"China",
-            "city":"beijing",
-            "image":"www.image.com",
-            "website":"www.insightchain.io",
-            "email":"insightchain@xx.com",
-            "data":"{\"hobby\":\"money\",\"age\":\"21\"}"},
-
-            {"address":"0x891b2388ce73356917b21ca54f3039cbdfc29313",
-            "id":"327d1a41974ad0a672d9b3dcfada5a934b4c21207e95a40d534bde44c2f7b39c4f10dda7a7bc060c00868a77b522878ab960dff2f23f463616736a1e6e39ea93",
-            "ip":"192.168.1.181",
-            "port":"30001",
-            "name":"inb",
-            "nation":"China",
-            "city":"beijing",
-            "image":"www.image.com",
-            "website":"www.insightchain.io",
-            "email":"insightchain@xx.com",
-            "data":"{\"hobby\":\"money\",\"age\":\"21\"}"},
-]
-}
+    "config":{
+        "chainId":891,
+        "homesteadBlock":0,
+        "eip155Block":0,
+        "eip158Block":0,
+        "byzantiumBlock":0,
+        "vdpos":{
+            "period":2,
+            "signerPeriod":2,
+            "signerBlocks":6,
+            "loopCntRecalculate":5,
+            "maxSignersCount":2,
+            "genesisTimestamp":1567172325,
+            "signers":[
+                "0x954204e369e35950a64b11e717429903b9126bdd",
+                "0x9587ca9a08d2cc0d26856658a6dc00307fbd04d7"
+            ],
+            "enodes":[
+                {
+                    "address":"0x954204e369e35950a64b11e717429903b9126bdd",
+                    "id":"40f5c7b507aa0630f18fbc93ea5ebbb6d10a1500a1927beaa67f64d23e7819b18ea6811c08027b78fdb3b3941f1ab4714cf0368390448f77fe6c45018c810b2f",
+                    "ip":"192.168.1.118",
+                    "port":"30001",
+                    "rewardAccount":"0x954204e369e35950a64b11e717429903b9126bd0",
+                    "name":"inb1",
+                    "nation":"China",
+                    "image":"www.image.com",
+                    "website":"www.insightchain.io",
+                    "email":"insightchain@xx.com"
+                },
+                {
+                    "address":"0x9587ca9a08d2cc0d26856658a6dc00307fbd04d7",
+                    "id":"94e575d18276ceb679394adaf8af2db1a35efc2577c5344b27f92dc424bbf570e5aeb2de0392f83d80a97b3b65cb002630f04377e13ab7042c2f36ec54cdc4e6",
+                    "ip":"192.168.1.118",
+                    "port":"30002",
+                    "name":"inb2",
+                    "nation":"Japan",
+                    "image":"www.image.com",
+                    "website":"www.insightchain.io",
+                    "email":"insightchain@xx.com"
+                },
+                {
+                    "address":"0x9587ca9a08d2cc0d26856658a6dc00307fbd04d2",
+                    "id":"d1128842977e039c8758d2a51ed1da441e76a7b7de22d5b639bf6274c8affbfa08d73f7844a758d02c413a3877c6c1e002b9d86d3373e72c453c6b93742c653e",
+                    "ip":"192.168.1.107",
+                    "port":"30003",
+                    "name":"inb3",
+                    "nation":"USA",
+                    "image":"www.image.com",
+                    "website":"www.insightchain.io",
+                    "email":"insightchain@xx.com"
+                }
+            ]
 ```
 
 The above fields should be fine for most purposes, although we'd recommend changing
