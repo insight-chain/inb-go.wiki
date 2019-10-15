@@ -648,8 +648,8 @@ nonce: QUANTITY - (optional) Integer of a nonce. This allows to overwrite your o
 
 There are 15 transaction types  
 1 Ordinary   
-2 Mortgage  
-3 Staking  
+2 Staking  
+3 TimeLimitedStaking  
 4 UnStaking  
 5 Vote  
 6 Reset  
@@ -675,7 +675,7 @@ rpc
 > curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113",to:"0x95c27bb5429dfdbf3ed25a193e3e0257b1c2f947","value": "100000000000","txType": 1}],"id":67}' 192.168.1.118:8545
 ```
 
-2 Mortgage  
+2 Staking    
 Access to resources
 
 console
@@ -688,7 +688,7 @@ rpc
 > curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113","value": "100000000000","txType": 2}],"id":67}' 192.168.1.118:8545
 ```
 
-3 Staking  
+3 TimeLimitedStaking   
 Staking on a regular basis to earn income, the following block heights are optional: days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)
 
 console
