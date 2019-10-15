@@ -93,14 +93,14 @@ extra management API namespaces:
 
 | [admin](#admin)              | [miner](#miner)                     | [personal](#personal)                    | [inb](#inb)          | [vdops](#vdpos)          |[txpool](#txpool)          |
 | :--------------------------- | :---------------------------------- | :--------------------------------------- | :------------------------- | :------------------------- | :------------------------- |
-| [addPeer](#admin_addpeer)    | [setExtra](#miner_setextra)         | [ecRecover](#personal_ecrecover)         | [accounts](#inb_accounts) |                       |[content](#txpool_content) |
-| [datadir](#datadir)          | [setGasPrice](#miner_setgasprice)   | [importRawKey](#personal_importrawkey)   | [getBalance](#inb_getbalance) | [getSuperNodesInfo](#vdpos_getsupernodesinfo) | [inspect](#txpool_inspect) |
-| [nodeInfo](#admin_nodeinfo)  | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [getBlockTransactionCountByHash](#inb_getblocktransactioncountbyhash)   | [getCandidateNodesInfo](#vdpos_getcandidatenodesinfo)  | [status](#txpool_status)   |
+| [addPeer](#admin_addpeer)    | [setExtra](#miner_setextra)         | [ecRecover](#personal_ecrecover)         | [accounts](#inb_accounts) |  [getSuperNodesInfo](#vdpos_getsupernodesinfo) |[content](#txpool_content) |
+| [datadir](#datadir)          | [setGasPrice](#miner_setgasprice)   | [importRawKey](#personal_importrawkey)   | [getBalance](#inb_getbalance) |  [getCandidateNodesInfo](#vdpos_getcandidatenodesinfo)   | [inspect](#txpool_inspect) |
+| [nodeInfo](#admin_nodeinfo)  | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [getBlockTransactionCountByHash](#inb_getblocktransactioncountbyhash)   | | [status](#txpool_status)   |
 | [peers](#admin_peers)        | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     |  [sendTransaction](#inb_sendtransaction)  |                       |                           |
 | [setSolc](#admin_setcolc)    | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       |    [getBlock](#inb_getblock)     |                        |                           |
 | [startRPC](#admin_startrpc)  |                                     | [unlockAccount](#personal_unlockaccount) | [getAccountInfo](#inb_getaccountinfo)  |                          |                            |
-| [startWS](#admin_startws)    |                                     | [sign](#personal_sign)                   |                                |                          |                        |
-| [stopRPC](#admin_stoprpc)    |                                     |                                          |      |                           |
+| [startWS](#admin_startws)    |                                     | [sign](#personal_sign)                   |       [blockNumber](#inb_blocknumber)         |                          |                        |
+| [stopRPC](#admin_stoprpc)    |                                     |                                          |    [getTransaction](#inb_gettransaction)      |                           |
 | [stopWS](#admin_stopws)      |                                     |                                          |    |                         |                           |
 |                              |                                     |                                          |                                 |                           |                            |
 |                              |                                     |                                          |                         |                          |                           |
@@ -586,7 +586,7 @@ Returns a list of addresses owned by client.
 
 ### Inb_getBalance
 
-Returns the number of most recent block.
+Returns the Balance of most account.
 
 params:
 1 DATA, 20 Bytes - address to check for balance.
@@ -600,8 +600,8 @@ params:
 #### Example
 
 ``` javascript
-> inb_blockNumber
-  "0xc93" //1206
+> inb.getBalance("0x954770007dda54cF92009BFF0dE90c06F603a09f","latest")
+  1000000000
 ```
 
 ### Inb_getBlockTransactionCountByHash
@@ -813,8 +813,8 @@ Returns information about a block by hash.
  
 | Client    | Method invocation                                                          |
 | :-------: | -------------------------------------------------------------------------- |
-| Console   | `inb_getBlock(hash)`                    |
-| RPC       | `{"method": "inb_getBlock", "params": [string]}` |
+| Console   | `inb_getBlock(hash/number)`                    |
+| RPC       | `{"method": "inb_getBlock", "params": [string/int]}` |
 
 #### Examples
 
@@ -846,6 +846,36 @@ Returns information about a block by hash.
   uncles: []
 }
 ```
+
+``` javascript
+> inb_getBlock(4)
+
+{
+  SpecialConsensus: "+QGxWmT4QsWEA8JnAMWEB4TOAMWEC0c1AMWEDwmcAMWEEswDAMWEFo5qAMWEGlDRAMWEHhM4AMWEIdWfAMWEJZgGAMWEKVptAPkBaOtulJURAAAAAAAAAAAAAAAAAAAAAAAAlJVjrCVBL8YlSno/Av8yRsCfA5pF7IGDlJUTEAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAA7IGFlJUTMAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAA7IGHlJUTUAAAAAAAAAAAAAAAAAAAAAAAlJUTUQAAAAAAAAAAAAAAAAAAAAAA7IGWlJUVAAAAAAAAAAAAAAAAAAAAAAAAlJXNTAv2tfle2ROap8LyE8ROL9T+7IGrlJUXEAAAAAAAAAAAAAAAAAAAAAAAlJUXEQAAAAAAAAAAAAAAAAAAAAAA7IGtlJUXMAAAAAAAAAAAAAAAAAAAAAAAlJUV/r+bf5bbAGhexw3CM3B0HbbA7YIDhJSVkAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+  difficulty: 1,
+  extraData: "0xd9830108148467696e6288676f312e31302e348664617277696e0000000000000a8946428f4fa1ae354b1a9c5d8bb77473c8dddd2d34c52d90d0cf80251ab67370a03e965ed5323c35b476c71f706f0de279edb0ffbdd1cb13deb3471785a9c901",
+  hash: "0xe5aab23c7e2bee5b6f73034254d0087290f37d421a5c3eb5237656d2f6100f93",
+  logsBloom: "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  miner: "0x954204e369e35950a64b11e717429903b9126bdd",
+  mixHash: "0x0000000000000000000000000000000000000000000000000000000000000000",
+  nonce: "0x0000000000000000",
+  number: 4,
+  parentHash: "0x7231dddfbc7058870bcd4ae3e839b1c3023358bf90942cd11d5efe7fa4a91809",
+  receiptsRoot: "0x272fd489d84ff7ae29abc235dee6fac37e109520bec0452779828dc29736a41a",
+  resLimit: 1561059525,
+  resUsed: 1560,
+  reward: "12683",
+  sha3Uncles: "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+  size: 1502,
+  stateRoot: "0x08237d698fd41594ffbc63082eccf956d19e8a9430691f8306cf0e9bf90a5e45",
+  timestamp: 1570506171,
+  totalDifficulty: 5,
+  transactions: ["0xb6dc354f6d9b78ac5a0cebb770ab197bc33c35a64b145397f8a377f51ee8b46f", "0x20694a375523070a1944b5b079f70b156604977532548ca9096c3e0a93eedbd7", "0x9d7cabefb39e32f1eba374cc761157ccb5fd6165c21723941c19a56ac0b8c88d", "0x11f1ebd3dc060865f547e34622f052deedd300d2f797c9f4622408b4a8474a3d"],
+  transactionsRoot: "0x6b2a05809135158330e1b8f87487bd9284a5c2d286577e91c0a1d3eb21155bfe",
+  uncles: []
+}
+```
+
 
 ### Inb_getAccountInfo
 
@@ -910,6 +940,57 @@ UnStaking.Value: Total number of unreceived UnStaking
 
 Voted: If the account has voted, the value is equal to the amount of stakingValue.  
 LastReceivedVoteRewardHeight: The height of the block that received the voting award last time , if no reward has been received, the value is zero.  
+
+
+
+
+### Inb_blockNumber
+
+Get the latest block height
+ 
+| Client    | Method invocation                                                          |
+| :-------: | -------------------------------------------------------------------------- |
+| Console   | `inb_blockNumber()`                    |
+| RPC       | `{"method": "inb_blockNumber", "params": []}` |
+
+#### Examples
+
+``` javascript
+> inb.blockNumber()
+224763
+```
+
+
+### Inb_getTransaction
+
+Get the transaction by hash
+ 
+| Client    | Method invocation                                                          |
+| :-------: | -------------------------------------------------------------------------- |
+| Console   | `inb_getTransaction(hash)`                    |
+| RPC       | `{"method": "inb_getTransaction", "params": [string]}` |
+
+#### Examples
+
+``` javascript
+> inb.getTransaction("0xf7b65ea742c6e16789f7b85c8c2c5fabd8be0490705b9d2f3a4b968e4d8e826e")
+{
+  blockHash: "0x0248c483789f0af00d52110eb8f35f12cc8702a1868774ca00ae9899672170bf",
+  blockNumber: 2,
+  from: "0x9511000000000000000000000000000000000000",
+  hash: "0xf7b65ea742c6e16789f7b85c8c2c5fabd8be0490705b9d2f3a4b968e4d8e826e",
+  input: "0x9511000000000000000000000000000000000000",
+  nonce: 1,
+  r: "0x0",
+  s: "0x0",
+  to: "0x950d15be8a55af57b9374a53fe30a722d3bf8b62",
+  transactionIndex: 0,
+  txType: 11,
+  v: "0x0",
+  value: 12683
+}
+```
+
 
 ## Vdpos
 
