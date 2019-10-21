@@ -1,4 +1,4 @@
-## 准备工作
+## Preparations
 ```
 cd $GOPATH/src
 mkdir -p github.com/insight-chain && cd $GOPATH/src/github.com/insight-chain
@@ -11,11 +11,11 @@ vim conf.json
   "privateKeyFile": "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-17T07-08-07.247806464Z--952180cc82c09745a6a0dd338cecc9758619dcea",
   "password" : "1"
 }
-// json文件中url为要连的节点rpc地址，privateKeyFile为要操作的账户keystore文件路径，password为账户密码
+// In the json file, url is the rpc address of node to be connected, privateKeyFile is the account keystore file path to be operated, and password is the account password.
 ```
-## inb_sdk_go用法示例
+## Usage example of inb_sdk_go
 
-#### 0.导入包及初始化
+#### 0.Import package and initialization.
 ```
 import (
     "fmt"
