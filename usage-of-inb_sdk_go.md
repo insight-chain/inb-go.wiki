@@ -13,7 +13,7 @@ vim conf.json
 }
 // In the json file, url is the rpc address of node to be connected, privateKeyFile is the account keystore file path to be operated, and password is the account password.
 ```
-## usage example of inb_sdk_go
+## usage examples of inb_sdk_go
 
 #### 0.Import package and initialization.
 ```
