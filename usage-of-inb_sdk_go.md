@@ -76,12 +76,12 @@ toAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
 tx, _ := api.Vote(privKey, fromAddress, toAddress)
 //0x90ccdf6def233f6d1484d46bb856c117cc24986b70f44715ee183269b7ad515a
 ```
-#### 7.发送锁仓交易
+#### 7.发送锁仓交易,data为区块高度
 ```
 privKey := "45bcf80a984f4907a1ed88577d9181e96389228e1fdc9b03985b23e65df13e82"
 fromAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
 value := 1000000000
-data := "days:1000"
+data := "1000"
 tx, _ := api.TimeLimitedStaking(privKey, fromAddress, value, data)
 //0x2372224df2530805f4fdfa35174f648218f66c7284ae94a129c5f59918a0d4c0
 ```
@@ -103,7 +103,7 @@ tx, _ := api.ReceiveVoteAward(privKey, fromAddress, toAddress)
 ```
 privKey := "45bcf80a984f4907a1ed88577d9181e96389228e1fdc9b03985b23e65df13e82"
 fromAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
-data:= "ReceiveLockedAward:0x5c93ba113b2336b6e1f0c1aaf311a1bfd2cdbcead01b80e2e1fe09f9d8bc3dab"
+data:= "0x5c93ba113b2336b6e1f0c1aaf311a1bfd2cdbcead01b80e2e1fe09f9d8bc3dab"
 tx, _ := api.ReceiveLockedAward(privKey, fromAddress, data)
 //0x2466a1a10363fbf758f0ae0df9dde11e8832a5858d6569a6f1e428b826cbb613
 ```
