@@ -43,7 +43,7 @@ privKey, address, err := api.KeystoreToPrivateKey(conf)
 //privKey:16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c
 //address:0x952180cc82C09745a6A0DD338cECc9758619DCEA
 ```
-#### 3.Send a general transfer transaction
+#### 3.Send a general transfer transaction.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
@@ -60,7 +60,7 @@ value := 100000
 tx, err := api.Staking(privKey, fromAddress, value)
 //0xa540f1352ace51d6a806d41071d7c7dd3155255199f1bdd0a5d7813d16463878
 ```
-#### 5.Send an unstaking transaction to initiate Unstaking resource application,the value must be over 100000.
+#### 5.Send an unstaking transaction to initiate unstaking resource application,the value must be over 100000.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
@@ -107,23 +107,23 @@ data:= "0x5c93ba113b2336b6e1f0c1aaf311a1bfd2cdbcead01b80e2e1fe09f9d8bc3dab"
 tx, _ := api.ReceiveLockedAward(privKey, fromAddress, data)
 //0x2466a1a10363fbf758f0ae0df9dde11e8832a5858d6569a6f1e428b826cbb613
 ```
-#### 11.Send a reset transaction to receive the consumed resources once a day
+#### 11.Send a reset transaction to receive the consumed resources once a day.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
 tx, _ := api.Reset(privKey, fromAddress)
 ```
-#### 12.Get an account banlance
+#### 12.Get an account banlance.
 ```
 balance := api.GetBalance("0x95e7f9263b6d51f49da1ca309d04ebc7b4aad94c")
 //2000000000
 ```
-#### 13.Query the latest block number
+#### 13.Query the latest block number.
 ```
 blockNum := api.GetBlockNum()
 //16276
 ```
-#### 14.Query all transactions in a block
+#### 14.Query all transactions in a block.
 ```
 transactions := api.GetBlockTransactions(994)
 for _, tx := range transactions {
@@ -134,11 +134,11 @@ for _, tx := range transactions {
 //0xf50a6680d13fd352026b103218bc3aedcecb0aca7e50f300d062579da9158b57
 //0x3cf98db0283a3f08d727245f89348161e7dea05d271fd566b51a0ca4b55388c9
 ```
-#### 15.Query transaction details by transction hash
+#### 15.Query transaction details by transction hash.
 ```
 tx3,isPending,err:= api.GetTransactionByHash("0xba604bbb2cfa34205ef916c286d52c41311258fc4e224220b82f6111a90e7176")
 ```
-#### 16.Get related information of an account
+#### 16.Get related information of an account.
 ```
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
 accountInfo, err := api.GetAccountInfo(fromAddress)
