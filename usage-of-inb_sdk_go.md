@@ -76,9 +76,7 @@ toAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
 tx, _ := api.Vote(privKey, fromAddress, toAddress)
 //0x90ccdf6def233f6d1484d46bb856c117cc24986b70f44715ee183269b7ad515a
 ```
-#### 7.Send a TimeLimitedStaking transaction,data is the block number.
-//Stake on a regular basis to earn income, the following block heights are optional:
-//days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)
+#### 7.Stake on a regular basis to earn income, the following block heights are optional:days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)
 ```
 privKey := "45bcf80a984f4907a1ed88577d9181e96389228e1fdc9b03985b23e65df13e82"
 fromAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
@@ -125,7 +123,7 @@ balance := api.GetBalance("0x95e7f9263b6d51f49da1ca309d04ebc7b4aad94c")
 blockNum := api.GetBlockNum()
 //16276
 ```
-#### 14.查询区块中交易
+#### 14.Query all transactions in a block
 ```
 transactions := api.GetBlockTransactions(994)
 for _, tx := range transactions {
@@ -136,11 +134,11 @@ for _, tx := range transactions {
 //0xf50a6680d13fd352026b103218bc3aedcecb0aca7e50f300d062579da9158b57
 //0x3cf98db0283a3f08d727245f89348161e7dea05d271fd566b51a0ca4b55388c9
 ```
-#### 15.根据hash查询交易
+#### 15.Query transaction details by transction hash
 ```
 tx3,isPending,err:= api.GetTransactionByHash("0xba604bbb2cfa34205ef916c286d52c41311258fc4e224220b82f6111a90e7176")
 ```
-#### 16.获取账户信息
+#### 16.Get related information of an account
 ```
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
 accountInfo, err := api.GetAccountInfo(fromAddress)
