@@ -8,8 +8,8 @@ cd inb_sdk
 vim conf.json
 {
   "url": "http://192.168.1.127:6001",
-  "privKey_json": "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-17T07-08-07.247806464Z--952180cc82c09745a6a0dd338cecc9758619dcea",
-  "passWd" : "1"
+  "privateKeyFile": "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-17T07-08-07.247806464Z--952180cc82c09745a6a0dd338cecc9758619dcea",
+  "password" : "1"
 }
 // json文件中url为要连的节点rpc地址，privKey_json为要操作的账户keystore文件路径，passWd为账户密码
 ```
