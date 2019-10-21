@@ -13,7 +13,7 @@ vim conf.json
 }
 // json文件中url为要连的节点rpc地址，privKey_json为要操作的账户keystore文件路径，passWd为账户密码
 ```
-## inb-sdk-go用法示例
+## inb_sdk_go用法示例
 
 #### 0.导入包及初始化
 ```
@@ -39,7 +39,7 @@ privKey, address := api.GenPrivKey()
 ```
 #### 2.导入keystore获取账户私钥
 ```
-privKey, address, err := api.KeystoreToPrivateKey(Conf)
+privKey, address, err := api.KeystoreToPrivateKey(conf)
 //privKey:16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c
 //address:0x952180cc82C09745a6A0DD338cECc9758619DCEA
 ```
