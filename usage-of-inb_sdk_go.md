@@ -1,4 +1,4 @@
-## Preparations
+## preparations
 ```
 cd $GOPATH/src
 mkdir -p github.com/insight-chain && cd $GOPATH/src/github.com/insight-chain
@@ -13,7 +13,7 @@ vim conf.json
 }
 // In the json file, url is the rpc address of node to be connected, privateKeyFile is the account keystore file path to be operated, and password is the account password.
 ```
-## Usage example of inb_sdk_go
+## usage example of inb_sdk_go
 
 #### 0.Import package and initialization.
 ```
