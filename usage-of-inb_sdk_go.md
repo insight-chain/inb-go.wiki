@@ -11,7 +11,7 @@ vim conf.json
   "privateKeyFile": "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-17T07-08-07.247806464Z--952180cc82c09745a6a0dd338cecc9758619dcea",
   "password" : "1"
 }
-// json文件中url为要连的节点rpc地址，privKey_json为要操作的账户keystore文件路径，passWd为账户密码
+// json文件中url为要连的节点rpc地址，privateKeyFile为要操作的账户keystore文件路径，password为账户密码
 ```
 ## inb_sdk_go用法示例
 
@@ -20,8 +20,8 @@ vim conf.json
 import (
     "fmt"
     "github.com/insight-chain/inb-go/core/types"
-	"github.com/insight-chain/inb_sdk/api"
-	"github.com/insight-chain/inb_sdk/sdk-types"
+    "github.com/insight-chain/inb_sdk/api"
+    "github.com/insight-chain/inb_sdk/sdk-types"
 )
 var conf *sdk_types.Configure
 var txType types.TxType
@@ -30,20 +30,20 @@ func init() {
 	conf = api.InitConfig()
 }
 ```
-#### 1.创建账户获取私钥
+#### 1.Create an account and get a private key.
 
 ```
 privKey, address := api.GenPrivKey()
 //privKey:2aabeb3b4419e164114a7cda10e846fb8507559feeda20f2363da30e42f4b864
 //address:0x9598eBBcAadb115F91829d43f24eF502c360c15F
 ```
-#### 2.导入keystore获取账户私钥
+#### 2.Import the keystore to get the account private key.
 ```
 privKey, address, err := api.KeystoreToPrivateKey(conf)
 //privKey:16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c
 //address:0x952180cc82C09745a6A0DD338cECc9758619DCEA
 ```
-#### 3.发送普通转账交易
+#### 3.Send a general transfer transaction
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
@@ -52,23 +52,23 @@ value := 1000000000
 tx, err := api.Ordinary(privKey, fromAddress, toAddress, value)
 //0xff8ca980fdebb724d6b81315a0e7a0c8efbb6843886d9aacc49e2687f06c3bd5
 ```
-#### 4.发送抵押交易
+#### 4.Send a staking transaction to get resources ,the value must be over 100000.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
-value := 1000000000
+value := 100000
 tx, err := api.Staking(privKey, fromAddress, value)
 //0xa540f1352ace51d6a806d41071d7c7dd3155255199f1bdd0a5d7813d16463878
 ```
-#### 5.发送赎回交易
+#### 5.Send an unstaking transaction to initiate Unstaking resource application,the value must be over 100000.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
-value := 20000000
+value := 100000
 tx, err := api.UnStaking(privKey, fromAddress, value)
 //0xf59ffa77c0ca97d286da23c35e703cab39148403bbd97fd0f283f803791696c6
 ```
-#### 6.发送投票交易
+#### 6.Vote for candidateNodes,auto use all staking in your account,you can vote for at least one node and at most 10 nodes.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
@@ -76,7 +76,9 @@ toAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
 tx, _ := api.Vote(privKey, fromAddress, toAddress)
 //0x90ccdf6def233f6d1484d46bb856c117cc24986b70f44715ee183269b7ad515a
 ```
-#### 7.发送锁仓交易,data为区块高度
+#### 7.Send a TimeLimitedStaking transaction,data is the block number.
+//Stake on a regular basis to earn income, the following block heights are optional:
+//days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)
 ```
 privKey := "45bcf80a984f4907a1ed88577d9181e96389228e1fdc9b03985b23e65df13e82"
 fromAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
@@ -85,13 +87,13 @@ data := "1000"
 tx, _ := api.TimeLimitedStaking(privKey, fromAddress, value, data)
 //0x2372224df2530805f4fdfa35174f648218f66c7284ae94a129c5f59918a0d4c0
 ```
-#### 8.领取抵押的币
+#### 8.Receive Unstaking amount,delay three days after unstaking of the application.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
 tx, _ := api.Receive(privKey, fromAddress)
 ```
-#### 9.领取投票奖励
+#### 9.Receive voting award,when you have voted and the last time you received the award is more than seven days, you can send the transaction.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
@@ -99,7 +101,7 @@ toAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
 tx, _ := api.ReceiveVoteAward(privKey, fromAddress, toAddress)
 //0x9e25f3d6d0701c89e058e8b8fd0322b8518432b5e80a202236f4f125a4981152
 ```
-#### 10.领取锁仓奖励(data为锁仓hash,需在投票后)
+#### 10.When you have a lock record and have voted ,also the last time you received the award is more than seven days, you can send a transaction with the current lock record hash.
 ```
 privKey := "45bcf80a984f4907a1ed88577d9181e96389228e1fdc9b03985b23e65df13e82"
 fromAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
@@ -107,18 +109,18 @@ data:= "0x5c93ba113b2336b6e1f0c1aaf311a1bfd2cdbcead01b80e2e1fe09f9d8bc3dab"
 tx, _ := api.ReceiveLockedAward(privKey, fromAddress, data)
 //0x2466a1a10363fbf758f0ae0df9dde11e8832a5858d6569a6f1e428b826cbb613
 ```
-#### 11.发送重置交易
+#### 11.Send a reset transaction to receive the consumed resources once a day
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
 tx, _ := api.Reset(privKey, fromAddress)
 ```
-#### 12.查询余额
+#### 12.Get an account banlance
 ```
 balance := api.GetBalance("0x95e7f9263b6d51f49da1ca309d04ebc7b4aad94c")
 //2000000000
 ```
-#### 13.查询区块高度
+#### 13.Query the latest block number
 ```
 blockNum := api.GetBlockNum()
 //16276
