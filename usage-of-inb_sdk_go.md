@@ -43,7 +43,7 @@ privKey, address, err := api.KeystoreToPrivateKey(conf)
 //privKey:16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c
 //address:0x952180cc82C09745a6A0DD338cECc9758619DCEA
 ```
-#### 3.Send a general transfer transaction.
+#### 3.Send an ordinary transfer transaction.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
