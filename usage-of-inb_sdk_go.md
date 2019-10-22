@@ -85,7 +85,7 @@ data := "1000"
 tx, _ := api.TimeLimitedStaking(privKey, fromAddress, value, data)
 //0x2372224df2530805f4fdfa35174f648218f66c7284ae94a129c5f59918a0d4c0
 ```
-#### 8.Receive Unstaking amount,delay three days after unstaking of the application.
+#### 8.Receive unstaking amount,delay three days after unstaking of the application.
 ```
 privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
