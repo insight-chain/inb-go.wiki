@@ -2,6 +2,7 @@ Before doing so, make sure you have read about [Getting Started](https://github.
 
 ##  Create your own account and make sure have enough INB
 
+1INB=100000wei
 
 When you are in an INB network, you need an INB account of your own
 ```shell
@@ -66,10 +67,10 @@ Staking on a regular basis to earn income, the following block heights are optio
 #### Examples
 
 ``` javascript
-> inb.sendTransaction({from:"9575cab9b6d9b6e2e7e905f95a4d7dce98968113",value:100000000,"data":web3.toHex("blockNumber:155520000"),"txType":3})
+> inb.sendTransaction({from:"9575cab9b6d9b6e2e7e905f95a4d7dce98968113",value:100000000,data:"0x31323936303030","txType":3})
 
 ```
-
+if you want timelimitedStaking 1296000 (30 days),you need to convert 1296000 hex to 0x31323936303030 for data.
 
 ## Unstaking
 Initiate Unstaking resource application
@@ -101,8 +102,8 @@ When you have a lock record and have voted ,also the last time you received the 
 
 ### example
 ```shell
-> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:8,data:web3.toHex("ReceiveLockedAward:0x9182dbb8b12bcc6351635846b69abc7721f97c8b709b3c3994abfa6d35263c89")})
-"0xc0546905222a1aee4544992dde0119de6ac1e80b3138b6294f4a076b5143690b"
+> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:8,data:"0xc0546905222a1aee4544992dde0119de6ac1e80b3138b6294f4a076b5143690b"})
+
 
 ```
 
@@ -113,8 +114,7 @@ When you have voted and the last time you received the award is more than seven 
 
 ### example
 ```shell
-> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",to:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:9,data:web3.toHex("ReceiveVoteAward")})
-"0xc0546905222a1aee4544992dde0119de6ac1e80b3138b6294f4a076b5143690b"
+> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",to:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:9})
 
 ```
 
