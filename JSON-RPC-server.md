@@ -661,7 +661,7 @@ There are 15 transaction types
 12 Contract  
 13 IssueLightToken  
 14 TransferLightToken  
-15 InsteadMortgage  
+15 InsteadTimeLimitedStaking  
 #### Example
 1 Ordinary  
 Ordinary transfer
@@ -757,11 +757,11 @@ When you have a lock record and  have voted ,also the last time you received the
 
 console
 ``` javascript
-> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:8,data:web3.toHex("ReceiveLockedAward:0x9182dbb8b12bcc6351635846b69abc7721f97c8b709b3c3994abfa6d35263c89")})
+> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:8,data:web3.toHex("0x9182dbb8b12bcc6351635846b69abc7721f97c8b709b3c3994abfa6d35263c89")})
 ```
 rpc
 ``` javascript
-> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113","value": "0x0,"txType":8,data:"0x526563656976654c6f636b656441776172643a307839313832646262386231326263633633353136333538343662363961626337373231663937633862373039623363333939346162666136643335323633633839"}],"id":67}' 192.168.1.85:8545
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113","value": "0x0,"txType":8,data:"0x9182dbb8b12bcc6351635846b69abc7721f97c8b709b3c3994abfa6d35263c89"}],"id":67}' 192.168.1.85:8545
 ```
 
 
@@ -771,15 +771,30 @@ When you have voted and the last time you received the award is more than seven 
 
 console
 ``` javascript
-> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",to:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:9,data:web3.toHex("ReceiveVoteAward")})
+> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",to:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:9})
 ```
 rpc
 ``` javascript
-> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113","value": "0x0,"txType":8,data:"0x52656365697665566f74654177617264"}],"id":67}' 192.168.1.85:8545
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113","value": "0x0,"txType":8}],"id":67}' 192.168.1.85:8545
 ```
 
 10 UpdateNodeInformation  
-This type of transaction is not yet open.
+If you mortgage the amount of inb equal to or greater than 10000 inb, you can register as a candidate node. If you have enough votes, you will become a super node.
+
+console
+``` javascript
+> inb.sendTransaction({from:"0x954204e369e35950a64b11e717429903b9126bdd",txType:10,value:0,data:web3i.toHex({"id":"5bf05d3a68ef6539a514fb80b22df87167223dfd02f0f4c22dfdf1231d20707787d7a5fba76809c93b21a4f83a395835757499685c683d38e3443e8511e87b3d","ip":"192.168.1.118","port":"30002","rewardAccount":"0x954204e369e35950a64b11e717429903b9126bd0","name":"in b1","nation":"China","image":"www.image.com","website":"www.insightchain.io","email":"insightchain@xx.com","extraData":"{\"facebook\":\"\",\"telegraph\":\"hujj\",\"github\":\"\",\"twitter\":\"hjbbb\",\"wechat\":\"fyhh\",\"intro\":\"bhjw\"}"})})
+```
+id:nodeid of the current node,necessary.  
+ip:ip of the machine,necessary. 
+port:port of the machine,necessary. 
+rewardAccount:when you pack blocks, the reward will be given to this account instead of your coinbase. If not, it will be given to coinbase.
+extraData:extraData, fill in JSON format if you want
+
+rpc
+``` javascript
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113","value": "0x0,"txType":10,data:"7b226964223a223562663035643361363865663635333961353134666238306232326466383731363732323364666430326630663463323264666466313233316432303730373738376437613566626137363830396339336232316134663833613339353833353735373439393638356336383364333865333434336538353131653837623364222c226970223a223139322e3136382e312e313138222c22706f7274223a223330303032222c227265776172644163636f756e74223a22307839353432303465333639653335393530613634623131653731373432393930336239313236626430222c226e616d65223a22696e6231222c226e6174696f6e223a224368696e61222c22696d616765223a227777772e696d6167652e636f6d222c2277656273697465223a227777772e696e7369676874636861696e2e696f222c22656d61696c223a22696e7369676874636861696e4078782e636f6d222c22657874726144617461223a227b66616365626f6f6b3a2c74656c6567726170683a68756a6a2c6769746875623a2c747769747465723a686a6262622c7765636861743a667968682c696e74726f3a62686a777d227d"'}],"id":67}' 192.168.1.85:8545
+```
 
 11 SpecialTx  
 Special transactions arise automatically with block issuance
@@ -857,7 +872,7 @@ This type of transaction is not yet open.
 14 TransferLightToken  
 This type of transaction is not yet open.
 
-15 InsteadMortgage  
+15 InsteadTimeLimitedStaking 
 Staking for others, Only for Staking and the following block heights are optional: days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)
 
 console
