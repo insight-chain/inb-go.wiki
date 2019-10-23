@@ -664,8 +664,7 @@ There are 15 transaction types
 15 InsteadTimeLimitedStaking  
 #### Example
 1 Ordinary  
-Ordinary transfer
-
+一.Ordinary transfer
 console
 ``` javascript
 > inb.sendTransaction({from:"0x954204e369e35950a64b11e717429903b9126bdd",to:"0x95c27bb5429dfdbf3ed25a193e3e0257b1c2f947",value:"100000000000",txType:1})
@@ -673,6 +672,77 @@ console
 rpc
 ``` javascript
 > curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113",to:"0x95c27bb5429dfdbf3ed25a193e3e0257b1c2f947","value": "100000000000","txType": 1}],"id":67}' 192.168.1.118:8545
+```
+
+二.signPaymentTransaction  
+Paying resources for others  
+step 1: sender sign transaction  
+resourcePayer: payer's address  
+console
+``` javascript
+> inb.signTransaction({"from": "959177a12f447616ac02fc0b15cf05165ad71824", "to": "0x95d5b39f85b1e5db4ff6fc1f3063d4b50ff3e259", "value": 3000000,"txType":1,"nonce":0,"resourcePayer":"9575cab9b6d9b6e2e7e905f95a4d7dce98968113"})
+
+{
+  raw: "0xf878809495d5b39f85b1e5db4ff6fc1f3063d4b50ff3e259832dc6c0803fa0a91a5ca2e69c34892586c39a13ffb72ac2ce46d0caea844b496ec76354610d4aa07219118207dd2f890ee9136cfc858af5d27859a220c3bede891e45623db4888c01d8949575cab9b6d9b6e2e7e905f95a4d7dce98968113808080",
+  tx: {
+    extraSignature: {
+      resourcePayer: "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113",
+      rp: null,
+      sp: null,
+      vp: null
+    },
+    hash: "0x9da09864e4b0901fe4549c05022f1f81ba701813bd1a47fc195273d6da448beb",
+    input: "0x",
+    nonce: "0x0",
+    r: "0xa91a5ca2e69c34892586c39a13ffb72ac2ce46d0caea844b496ec76354610d4a",
+    s: "0x7219118207dd2f890ee9136cfc858af5d27859a220c3bede891e45623db4888c",
+    to: "0x95d5b39f85b1e5db4ff6fc1f3063d4b50ff3e259",
+    txType: "0x1",
+    v: "0x3f",
+    value: "0x2dc6c0"
+  }
+}
+```
+
+step 2: payer sign transaction  
+console
+``` javascript
+> inb.signPaymentTransaction('0xf878809495d5b39f85b1e5db4ff6fc1f3063d4b50ff3e259832dc6c0803fa0a91a5ca2e69c34892586c39a13ffb72ac2ce46d0caea844b496ec76354610d4aa07219118207dd2f890ee9136cfc858af5d27859a220c3bede891e45623db4888c01d8949575cab9b6d9b6e2e7e905f95a4d7dce98968113808080')
+
+{
+  raw: "0xf8b9809495d5b39f85b1e5db4ff6fc1f3063d4b50ff3e259832dc6c0803fa0a91a5ca2e69c34892586c39a13ffb72ac2ce46d0caea844b496ec76354610d4aa07219118207dd2f890ee9136cfc858af5d27859a220c3bede891e45623db4888c01f858949575cab9b6d9b6e2e7e905f95a4d7dce989681133fa06deb9688f5c7ff24bbb4708b74f5e4483a7fee36ea85f637f93e0d6934fe5be2a065b1fb8b94ebb607acbde7de4b945447001ceabd72f1f045ea8c6f813b922521",
+  tx: {
+    extraSignature: {
+      resourcePayer: "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113",
+      rp: 4.971834851018751e+76,
+      sp: 4.59980657388245e+76,
+      vp: 63
+    },
+    hash: "0xe9ae830e58b48fec05dfa61561deb53f4f17da1014b37bb4f50ed12a1e46bf7f",
+    input: "0x",
+    nonce: "0x0",
+    r: "0xa91a5ca2e69c34892586c39a13ffb72ac2ce46d0caea844b496ec76354610d4a",
+    s: "0x7219118207dd2f890ee9136cfc858af5d27859a220c3bede891e45623db4888c",
+    to: "0x95d5b39f85b1e5db4ff6fc1f3063d4b50ff3e259",
+    txType: "0x1",
+    v: "0x3f",
+    value: "0x2dc6c0"
+  }
+}
+```
+rpc
+``` javascript
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_signPaymentTransaction","params":["0xf878809495d5b39f85b1e5db4ff6fc1f3063d4b50ff3e259832dc6c0803fa0a91a5ca2e69c34892586c39a13ffb72ac2ce46d0caea844b496ec76354610d4aa07219118207dd2f890ee9136cfc858af5d27859a220c3bede891e45623db4888c01d8949575cab9b6d9b6e2e7e905f95a4d7dce98968113808080"],"id":67}' 192.168.1.85:8545
+```
+
+step 3: send transaction  
+console
+``` javascript
+> inb.sendRawTransaction('0xf8b9809495d5b39f85b1e5db4ff6fc1f3063d4b50ff3e259832dc6c0803fa0a91a5ca2e69c34892586c39a13ffb72ac2ce46d0caea844b496ec76354610d4aa07219118207dd2f890ee9136cfc858af5d27859a220c3bede891e45623db4888c01f858949575cab9b6d9b6e2e7e905f95a4d7dce989681133fa06deb9688f5c7ff24bbb4708b74f5e4483a7fee36ea85f637f93e0d6934fe5be2a065b1fb8b94ebb607acbde7de4b945447001ceabd72f1f045ea8c6f813b922521')
+```
+rpc
+``` javascript
+> curl -X POST --data '{"jsonrpc":"2.0","method":"inb_sendRawTransaction","params":[“0xf8b9809495d5b39f85b1e5db4ff6fc1f3063d4b50ff3e259832dc6c0803fa0a91a5ca2e69c34892586c39a13ffb72ac2ce46d0caea844b496ec76354610d4aa07219118207dd2f890ee9136cfc858af5d27859a220c3bede891e45623db4888c01f858949575cab9b6d9b6e2e7e905f95a4d7dce989681133fa06deb9688f5c7ff24bbb4708b74f5e4483a7fee36ea85f637f93e0d6934fe5be2a065b1fb8b94ebb607acbde7de4b945447001ceabd72f1f045ea8c6f813b922521”],"id":1}'
 ```
 
 2 Staking    
