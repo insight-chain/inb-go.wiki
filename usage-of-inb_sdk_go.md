@@ -113,17 +113,40 @@ privKey := "16927473f4d24b40529b55cf67ed64de1d2a5edb709b2bcbcdc0b4dee4e69d2c"
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
 tx, _ := api.Reset(privKey, fromAddress)
 ```
-#### 12.Get an account banlance.
+#### 12.Create a new raw transaction.
+```
+privKey := "2306a2b439e0e843b56c725c99148ac541a96f3a6d69795e757a86f07d4a8614"
+fromAddress := "0x957370D3A7a3fFb3df1aFD67f0078DCe8F96873c"
+toAddress := "0x9568dbb7f09c38ee29322ccdedf657ec7e4cdd42"
+resPayerAddress := "0x953828E2639097f13e52C91339af771B0D0a2a53"  //Paying account
+value := 70000
+rawTx, _ := api.NewRawTransaction(privKey, fromAddress, toAddress, resPayerAddress, value)
+//f87a0d949568dbb7f09c38ee29322ccdedf657ec7e4cdd428301117080820731a0b5cc6ba08a5b1b327351771cc60342769c2fd2cbae97326a162cec36d2397d86a03d31624e14eda4961956a1e73b4901ef59040cd270995a6a4d42d4bf6cd7e2d501d894953828e2639097f13e52c91339af771b0d0a2a53808080
+```
+#### 13.Sign the raw transaction.
+```
+rawTx:="f87a0d949568dbb7f09c38ee29322ccdedf657ec7e4cdd428301117080820731a0b5cc6ba08a5b1b327351771cc60342769c2fd2cbae97326a162cec36d2397d86a03d31624e14eda4961956a1e73b4901ef59040cd270995a6a4d42d4bf6cd7e2d501d894953828e2639097f13e52c91339af771b0d0a2a53808080"
+resourcePayment := "27cc9861d41b67b5202ae98da3df62d14a831cf9806ddd1515a9310cf597c381"(代付账号私钥)
+signRawTx, _ := api.SignPaymentTransaction(rawTx, resourcePayment)
+//0xf8bd0d949568dbb7f09c38ee29322ccdedf657ec7e4cdd428301117080820731a0b5cc6ba08a5b1b327351771cc60342769c2fd2cbae97326a162cec36d2397d86a03d31624e14eda4961956a1e73b4901ef59040cd270995a6a4d42d4bf6cd7e2d501f85a94953828e2639097f13e52c91339af771b0d0a2a53820731a0ad04d6285e236d7ff0eba1f8d996ea902604f6d3d30973a689f932a45e6f5e59a018bdbf6d4c3f536c52af35b6bba0bae9001b285aedbfbbced3e50ecbe49360a6
+```
+#### 14.Send the signed raw transaction
+```
+signRawTx:="0xf8bd0d949568dbb7f09c38ee29322ccdedf657ec7e4cdd428301117080820731a0b5cc6ba08a5b1b327351771cc60342769c2fd2cbae97326a162cec36d2397d86a03d31624e14eda4961956a1e73b4901ef59040cd270995a6a4d42d4bf6cd7e2d501f85a94953828e2639097f13e52c91339af771b0d0a2a53820731a0ad04d6285e236d7ff0eba1f8d996ea902604f6d3d30973a689f932a45e6f5e59a018bdbf6d4c3f536c52af35b6bba0bae9001b285aedbfbbced3e50ecbe49360a6"
+txHash, _ := api.SendRawTransaction(signRawTx)
+//0x3fe5ef5edfe8629e8e78ba3a1f5a3caf7b1ec5394a61204bbcc87801fcd5f486
+```
+#### 15.Get an account banlance.
 ```
 balance := api.GetBalance("0x95e7f9263b6d51f49da1ca309d04ebc7b4aad94c")
 //2000000000
 ```
-#### 13.Query the latest block number.
+#### 16.Query the latest block number.
 ```
 blockNum := api.GetBlockNum()
 //16276
 ```
-#### 14.Query all transactions in a block.
+#### 17.Query all transactions in a block.
 ```
 transactions := api.GetBlockTransactions(994)
 for _, tx := range transactions {
@@ -134,11 +157,11 @@ for _, tx := range transactions {
 //0xf50a6680d13fd352026b103218bc3aedcecb0aca7e50f300d062579da9158b57
 //0x3cf98db0283a3f08d727245f89348161e7dea05d271fd566b51a0ca4b55388c9
 ```
-#### 15.Query transaction details by transction hash.
+#### 18.Query transaction details by transction hash.
 ```
 tx3,isPending,err:= api.GetTransactionByHash("0xba604bbb2cfa34205ef916c286d52c41311258fc4e224220b82f6111a90e7176")
 ```
-#### 16.Get related information of an account.
+#### 19.Get related information of an account.
 ```
 fromAddress := "0x952180cc82c09745a6a0dd338cecc9758619dcea"
 accountInfo, err := api.GetAccountInfo(fromAddress)
