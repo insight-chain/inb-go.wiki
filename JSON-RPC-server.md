@@ -664,7 +664,7 @@ There are 15 transaction types
 15 InsteadTimeLimitedStaking  
 #### Example
 1 Ordinary  
-一.Ordinary transfer
+(1) Ordinary transfer
 console
 ``` javascript
 > inb.sendTransaction({from:"0x954204e369e35950a64b11e717429903b9126bdd",to:"0x95c27bb5429dfdbf3ed25a193e3e0257b1c2f947",value:"100000000000",txType:1})
@@ -674,7 +674,7 @@ rpc
 > curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113",to:"0x95c27bb5429dfdbf3ed25a193e3e0257b1c2f947","value": "100000000000","txType": 1}],"id":67}' 192.168.1.118:8545
 ```
 
-二.signPaymentTransaction  
+(2) signPaymentTransaction  
 Paying resources for others  
 step 1: sender sign transaction  
 resourcePayer: payer's address  
@@ -763,7 +763,7 @@ Staking on a regular basis to earn income, the following block heights are optio
 
 console
 ``` javascript
-> inb.sendTransaction({from:"9575cab9b6d9b6e2e7e905f95a4d7dce98968113",value:100000000,"data":web3.toHex("blockNumber:155520000"),"txType":3})
+> inb.sendTransaction({from:"9575cab9b6d9b6e2e7e905f95a4d7dce98968113",value:100000000,"data":"0x313535353230303030","txType":3})
 ```
 rpc
 ``` javascript
@@ -827,7 +827,7 @@ When you have a lock record and  have voted ,also the last time you received the
 
 console
 ``` javascript
-> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:8,data:web3.toHex("0x9182dbb8b12bcc6351635846b69abc7721f97c8b709b3c3994abfa6d35263c89")})
+> inb.sendTransaction({from:"954204e369e35950a64b11e717429903b9126bdd",value:0,txType:8,data:"0x9182dbb8b12bcc6351635846b69abc7721f97c8b709b3c3994abfa6d35263c89"})
 ```
 rpc
 ``` javascript
