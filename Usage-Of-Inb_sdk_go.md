@@ -101,8 +101,7 @@ tx, _ := api.ReceiveVoteAward(privKeyFile, password,toAddress)
 ```
 privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c"
 password := "1"
-data:= "0x5c93ba113b2336b6e1f0c1aaf311a1bfd2cdbcead01b80e2e1fe09f9d8bc3dab"
-tx, _ := api.ReceiveLockedAward(privKeyFile, password, data)
+tx, _ := api.ReceiveLockedAward(privKeyFile, password)
 //0x2466a1a10363fbf758f0ae0df9dde11e8832a5858d6569a6f1e428b826cbb613
 ```
 #### 11.Send a reset transaction to receive the consumed resources once a day.
