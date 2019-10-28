@@ -7,9 +7,7 @@ git clone https://github.com/insight-chain/inb_sdk.git
 cd inb_sdk
 vim conf.json
 {
-  "url": "http://192.168.1.127:6001",
-  "privateKeyFile": "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c",
-  "password" : "1"
+  "url": "http://192.168.1.127:6001"
 }
 // In the json file, url is the rpc address of node to be connected, privateKeyFile is the account keystore file path to be operated, and password is the account password.
 ```
