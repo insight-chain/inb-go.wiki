@@ -79,7 +79,7 @@ tx, _ := api.Vote(privKeyFile, password, toAddress)
 privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c"
 password := "1"
 value := 1000000000
-data := "1000"
+data := "1296000"
 tx, _ := api.TimeLimitedStaking(privKeyFile, password, value, data)
 //0x2372224df2530805f4fdfa35174f648218f66c7284ae94a129c5f59918a0d4c0
 ```
