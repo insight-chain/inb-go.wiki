@@ -3,7 +3,7 @@
 cd $GOPATH/src
 mkdir -p github.com/insight-chain && cd $GOPATH/src/github.com/insight-chain
 git clone https://github.com/insight-chain/inb-go.git
-git clone https://github.com/insight-chain/inb_sdk.git
+git clone https://github.com/insight-chain/inb-sdk-go.git
 cd inb_sdk
 vim conf.json
 {
