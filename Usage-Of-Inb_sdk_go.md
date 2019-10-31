@@ -167,3 +167,8 @@ if err != nil {
 	panic(err)
       }
 ```
+#### 20.Get transactionReceipt by transction hash.
+```
+txHash := "0x9c6ff8901553df714c8702b70bec8e9c901c5b54f874b194f57f59e7b4f29e61"
+	txReceipt, _ := api.GetTransactionReceiptByHash(txHash)
+```
