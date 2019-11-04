@@ -4,29 +4,13 @@ cd $GOPATH/src
 mkdir -p github.com/insight-chain && cd $GOPATH/src/github.com/insight-chain
 git clone https://github.com/insight-chain/inb-go.git
 git clone https://github.com/insight-chain/inb-sdk-go.git
-cd inb_sdk
-vim conf.json
-{
-  "url": "http://192.168.1.127:6001"
-}
-// In the json file, url is the rpc address of node to be connected, privateKeyFile is the account keystore file path to be operated, and password is the account password.
+cd inb-sdk-go
 ```
 ## usage examples of inb_sdk_go
 
-#### 0.Import package and initialization.
+#### 0.Input the node address.
 ```
-import (
-    "fmt"
-    "github.com/insight-chain/inb-go/core/types"
-    "github.com/insight-chain/inb_sdk/api"
-    "github.com/insight-chain/inb_sdk/sdk-types"
-)
-var conf *sdk_types.Configure
-var txType types.TxType
-
-func init() {
-	conf = api.InitConfig()
-}
+api.InitClient("http://192.168.1.184:6001")
 ```
 #### 1.Create an account and get a private key.
 
