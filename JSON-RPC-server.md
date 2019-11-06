@@ -845,7 +845,7 @@ console
 ```
 rpc
 ``` javascript
-> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113","value": "0x0,"txType":8}],"id":67}' 192.168.1.85:8545
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113","value": "0x0,"txType":9}],"id":67}' 192.168.1.85:8545
 ```
 
 10 UpdateNodeInformation  
