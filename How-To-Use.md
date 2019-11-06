@@ -202,3 +202,5 @@ UnStaking.Value: Total number of unreceived UnStaking
 
 Voted: If the account has voted, the value is equal to the amount of stakingValue.
 LastReceivedVoteRewardHeight: The height of the block that received the voting award last time , if no reward has been received, the value is zero.
+
+##  Print privateKey by keystore and passphrase
