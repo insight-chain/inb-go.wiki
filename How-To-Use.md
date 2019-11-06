@@ -204,3 +204,12 @@ Voted: If the account has voted, the value is equal to the amount of stakingValu
 LastReceivedVoteRewardHeight: The height of the block that received the voting award last time , if no reward has been received, the value is zero.
 
 ##  Print privateKey by keystore and passphrase
+```shell
+$ ginb privatekey dataPath passphrase
+```
+
+```shell
+$ ginb privatekey data01/keystore/UTC--2019-09-23T06-28-26.973869108Z--954204e369e35950a64b11e717429903b9126bdd 1
+privateKey: 0b64a4705f5562b6465a7128a528ce349d96d45aff3f1f80ffc342db5380cb15
+address: 0x954204E369E35950a64b11E717429903b9126bdD
+```
