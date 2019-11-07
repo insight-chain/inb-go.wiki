@@ -95,10 +95,10 @@ extra management API namespaces:
 | :--------------------------- | :---------------------------------- | :--------------------------------------- | :------------------------- | :------------------------- | :------------------------- |
 | [addPeer](#admin_addpeer)    | [setExtra](#miner_setextra)         | [ecRecover](#personal_ecrecover)         | [accounts](#inb_accounts) |  [getSuperNodesInfo](#vdpos_getsupernodesinfo) |[content](#txpool_content) |
 | [datadir](#datadir)          | [setGasPrice](#miner_setgasprice)   | [importRawKey](#personal_importrawkey)   | [getBalance](#inb_getbalance) |  [getCandidateNodesInfo](#vdpos_getcandidatenodesinfo)   | [inspect](#txpool_inspect) |
-| [nodeInfo](#admin_nodeinfo)  | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [getBlockTransactionCountByHash](#inb_getblocktransactioncountbyhash)   | | [status](#txpool_status)   |
-| [peers](#admin_peers)        | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     |  [sendTransaction](#inb_sendtransaction)  |                       |                           |
-| [setSolc](#admin_setcolc)    | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       |    [getBlock](#inb_getblock)     |                        |                           |
-| [startRPC](#admin_startrpc)  |                                     | [unlockAccount](#personal_unlockaccount) | [getAccountInfo](#inb_getaccountinfo)  |                          |                            |
+| [nodeInfo](#admin_nodeinfo)  | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [getBlockTransactionCountByHash](#inb_getblocktransactioncountbyhash)   | [getLightTokenAccountByAccountAddress](#vdpos_getlighttokenaccountbyaccountaddress)| [status](#txpool_status)   |
+| [peers](#admin_peers)        | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     |  [sendTransaction](#inb_sendtransaction)  | [getLightTokenBalanceByAddress](#vdpos_getlighttokenbalancebyaddress) |                           |
+| [setSolc](#admin_setcolc)    | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       |    [getBlock](#inb_getblock)     | [getLightTokenByAddress](#vdpos_getlighttokenbyaddress) |                           |
+| [startRPC](#admin_startrpc)  |                                     | [unlockAccount](#personal_unlockaccount) | [getAccountInfo](#inb_getaccountinfo)  | [getLightTokenStakingsByAddress](#vdpos_getlighttokenstakingsbyaddress) |                            |
 | [startWS](#admin_startws)    |                                     | [sign](#personal_sign)                   |       [blockNumber](#inb_blocknumber)         |                          |                        |
 | [stopRPC](#admin_stoprpc)    |                                     |                                          |    [getTransaction](#inb_gettransaction)      |                           |
 | [stopWS](#admin_stopws)      |                                     |                                          |    |                         |                           |
@@ -662,6 +662,9 @@ There are 15 transaction types
 13 IssueLightToken  
 14 TransferLightToken  
 15 InsteadTimeLimitedStaking  
+16 StakeLightToken  
+17 UnstakingLightToken  
+18 InsteadStakingLightToken  
 #### Example
 1 Ordinary  
 (1) Ordinary transfer
@@ -936,15 +939,42 @@ rpc
 ```
 
 
-13 IssueLightToken  
-This type of transaction is not yet open.
+13 IssueLightToken   
+Issue token
+console
+``` javascript
+> inb.sendTransaction({from:"954ca253c7a0a4a6d3603d9a931f2be52ea0882b",value:1000000000,txType:13,data:web3i.toHex({"name":"shenshuhang","symbol":"ssh2222","decimals":1,"totalSupply":10000000})})
+```
+rpc
+``` javascript
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{
+  "from": "954ca253c7a0a4a6d3603d9a931f2be52ea0882b",
+  "value": "0x3b9aca00",
+  "txType": 13,
+  "data":"0x7b226e616d65223a227368656e73687568616e67222c2273796d626f6c223a2273736832323232222c22646563696d616c73223a312c22746f74616c537570706c79223a31303030303030307d"
+}],"id":67}' 192.168.1.184:6001
+```
+
 
 14 TransferLightToken  
-This type of transaction is not yet open.
+Transfer LightToken  
+console
+``` javascript
+> inb.sendTransaction({from:"0x954ca253c7a0a4a6d3603d9a931f2be52ea0882b",to:"0x954ca253c7a0a4a6d3603d9a931f2be52ea088cc",value:500,txType:14,data:web3i.toHex("952d04facdec151d6ff59dcfea32353f53b36631")})
+```
+rpc
+``` javascript
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{
+  "from": "0x954ca253c7a0a4a6d3603d9a931f2be52ea0882b",
+  "to": "0x954ca253c7a0a4a6d3603d9a931f2be52ea088cc",
+  "value": "0x1f4",
+  "txType": 14,
+  "data":"0x39353264303466616364656331353164366666353964636665613332333533663533623336363331"
+}],"id":67}' 192.168.1.184:6001
+```
 
-15 InsteadTimeLimitedStaking 
-Staking for others, Only for Staking and the following block heights are optional: days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)
-
+15 InsteadTimeLimitedStaking  
+Staking for others INB, Only for Staking and the following block heights are optional: days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)  
 console
 ``` javascript
 > inb.sendTransaction({from:"9575cab9b6d9b6e2e7e905f95a4d7dce98968113",to:"959177a12f447616ac02fc0b15cf11165ad71825",value:20000000000,"data":web3.toHex("blockNumber:155520000"),"txType":15})
@@ -954,7 +984,54 @@ rpc
 > curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{"from": "0x9575cab9b6d9b6e2e7e905f95a4d7dce98968113","to": "0x959177a12f447616ac02fc0b15cf05165ad71824","value": "0x1","txType": 15,"data": "0x626c6f636b4e756d6265723a313535353230303030"}],"id":67}' 192.168.1.85:8545
 ```
 
+16 StakeLightToken  
+Staking LightToken for others, Only for Staking and the following block heights are optional: days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)  
+console
+``` javascript
+> inb.sendTransaction({from:"954ca253c7a0a4a6d3603d9a931f2be52ea0882b",value:1000,txType:16,data:web3i.toHex({"lightTokenAddress":"0x952d04facdec151d6ff59dcfea32353f53b36631","lockHeights":1296000})})
+```
+rpc
+``` javascript
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{
+  "from": "954ca253c7a0a4a6d3603d9a931f2be52ea0882b",
+  "value": "0x3e8",
+  "txType": 16,
+  "data":"0x7b226c69676874546f6b656e41646472657373223a22307839353264303466616364656331353164366666353964636665613332333533663533623336363331222c226c6f636b48656967687473223a313239363030307d"
+}],"id":67}' 192.168.1.184:6001
+```
 
+17 UnstakingLightToken  
+Initiate Unstaking LightToken  
+console
+``` javascript
+> inb.sendTransaction({from:"954ca253c7a0a4a6d3603d9a931f2be52ea0882b",value:1,txType:17,data:web3i.toHex({"lightTokenAddress":"0x952d04facdec151d6ff59dcfea32353f53b36631","stakingHash":"0xb32cbdaf35d5963a128083788739d45d8d15998e7603230cfe37b3a7b2841077"})})
+```
+rpc
+``` javascript
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{
+  "from": "954ca253c7a0a4a6d3603d9a931f2be52ea0882b",
+  "value": "0x1",
+  "txType": 17,
+  "data":"0x7b226c69676874546f6b656e41646472657373223a22307839353264303466616364656331353164366666353964636665613332333533663533623336363331222c227374616b696e6748617368223a22307862333263626461663335643539363361313238303833373838373339643435643864313539393865373630333233306366653337623361376232383431303737227d"
+}],"id":67}' 192.168.1.184:6001
+```
+
+18 InsteadStakingLightToken  
+Staking for others light token, Only for Staking and the following block heights are optional: days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)  
+console
+``` javascript
+> inb.sendTransaction({from:"954ca253c7a0a4a6d3603d9a931f2be52ea0882b",to:"954ca253c7a0a4a6d3603d9a931f2be52ea088dd",value:1000,txType:18,data:web3i.toHex({"lightTokenAddress":"0x952d04facdec151d6ff59dcfea32353f53b36631","lockHeights":1296000})})
+```
+rpc
+``` javascript
+> curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"inb_sendTransaction","params":[{
+  "from": "0x954ca253c7a0a4a6d3603d9a931f2be52ea0882b",
+  "to": "954ca253c7a0a4a6d3603d9a931f2be52ea088dd",
+  "value": "0x3e8",
+  "txType": 18,
+  "data":"0x7b226c69676874546f6b656e41646472657373223a22307839353264303466616364656331353164366666353964636665613332333533663533623336363331222c226c6f636b48656967687473223a313239363030307d"
+}],"id":67}' 192.168.1.184:6001
+```
 
 ### Inb_getBlock
 
@@ -1269,6 +1346,106 @@ Get the Candidate node information and votes of the current round candidate node
     VotesValue: 50000000000
 }]
 ```
+
+### Vdpos_getLightTokenAccountByAccountAddress
+
+
+| Client    | Method invocation                                                          |
+| :-------: | -------------------------------------------------------------------------- |
+| Console   | `vdpos_getLightTokenAccountByAccountAddress(address)`                    |
+| RPC       | `{"method": "vdpos_getLightTokenAccountByAccountAddress", "params": [string]}` |
+
+
+``` javascript
+> vdpos.getLightTokenAccountByAccountAddress("0x954ca253c7a0a4a6d3603d9a931f2be52ea0882b")
+{
+  Address: "0x954204e369e35950a64b11e717429903b9126bdd",
+  LightTokens: [{
+      ApproveInfos: [],
+      Balance: 100000,
+      LT: {
+        Address: "0x95d3446665f2417f7928ba38ea4ca9de4920576b",
+        Decimals: 4,
+        IssuedAccountAddress: "0x954204e369e35950a64b11e717429903b9126bdd",
+        IssuedTxHash: "0xd3446665f2417f7928ba38ea4ca9de4920576b80ebc0801abe8d26254844a806",
+        Name: "shenshuhang22",
+        Owner: "0x954204e369e35950a64b11e717429903b9126bdd",
+        PayForInb: 1000000000,
+        Symbol: "ssh2222",
+        TotalStakings: 0,
+        TotalSupply: 100000,
+        Type: 1
+      },
+      LightTokenAddress: "0x95d3446665f2417f7928ba38ea4ca9de4920576b",
+      Stakings: [],
+      State: 0
+  }]
+}
+```
+
+
+### Vdpos_getLightTokenBalanceByAddress
+
+
+| Client    | Method invocation                                                          |
+| :-------: | -------------------------------------------------------------------------- |
+| Console   | `vdpos_getLightTokenBalanceByAddress(address,address)`                    |
+| RPC       | `{"method": "vdpos_getLightTokenBalanceByAddress", "params": [string,string]}` |
+
+
+``` javascript
+> vdpos.getLightTokenBalanceByAddress("0x954204e369e35950a64b11e717429903b9126bdd","0x95d3446665f2417f7928ba38ea4ca9de4920576b")
+"100000"
+```
+
+
+### Vdpos_getLightTokenByAddress
+
+
+| Client    | Method invocation                                                          |
+| :-------: | -------------------------------------------------------------------------- |
+| Console   | `vdpos_getLightTokenByAddress(address)`                    |
+| RPC       | `{"method": "vdpos_getLightTokenByAddress", "params": [string]}` |
+
+
+``` javascript
+> vdpos.getLightTokenByAddress("0x95d3446665f2417f7928ba38ea4ca9de4920576b")
+{
+  Address: "0x95d3446665f2417f7928ba38ea4ca9de4920576b",
+  Decimals: 4,
+  IssuedAccountAddress: "0x954204e369e35950a64b11e717429903b9126bdd",
+  IssuedTxHash: "0xd3446665f2417f7928ba38ea4ca9de4920576b80ebc0801abe8d26254844a806",
+  Name: "shenshuhang22",
+  Owner: "0x954204e369e35950a64b11e717429903b9126bdd",
+  PayForInb: 1000000000,
+  Symbol: "ssh2222",
+  TotalStakings: 0,
+  TotalSupply: 100000,
+  Type: 1
+}
+```
+
+
+### Vdpos_getLightTokenStakingsByAddress
+
+
+| Client    | Method invocation                                                          |
+| :-------: | -------------------------------------------------------------------------- |
+| Console   | `vdpos_getLightTokenStakingsByAddress(address,address)`                    |
+| RPC       | `{"method": "vdpos_getLightTokenStakingsByAddress", "params": [string,string]}` |
+
+
+``` javascript
+> vdpos.getLightTokenStakingsByAddress("0x9587ca9a08d2cc0d26856658a6dc00307fbd04d7","0x95d3446665f2417f7928ba38ea4ca9de4920576b")
+[{
+    Hash: "0xfd8f6e8975958b798d9d4e2373210125cbf7f7aabfaac0c510e45edcd12facb5",
+    LockHeights: 1296000,
+    StartHeight: 135,
+    Value: 1000
+}]
+```
+
+
 
 
 ## Txpool
