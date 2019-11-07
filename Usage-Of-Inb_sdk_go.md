@@ -31,7 +31,8 @@ privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10
 password := "1"
 toAddress := "0x95e7f9263b6d51f49da1ca309d04ebc7b4aad94c"
 value := 1000000000
-tx, err := api.Ordinary(toAddress, value, privKeyFile, password, "")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+tx, err := api.Ordinary(nonce,toAddress, value, privKeyFile, password, "")
 //0xff8ca980fdebb724d6b81315a0e7a0c8efbb6843886d9aacc49e2687f06c3bd5
 ```
 #### 4.Send a staking transaction to get resources ,the value must be over 100000.
@@ -39,7 +40,8 @@ tx, err := api.Ordinary(toAddress, value, privKeyFile, password, "")
 privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c"
 password := "1"
 value := 100000
-tx, err := api.Staking(value, privKeyFile, password, "")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+tx, err := api.Staking(nonce,value, privKeyFile, password, "")
 //0xa540f1352ace51d6a806d41071d7c7dd3155255199f1bdd0a5d7813d16463878
 ```
 #### 5.Send an unstaking transaction to initiate unstaking resource application,the value must be over 100000.
@@ -47,7 +49,8 @@ tx, err := api.Staking(value, privKeyFile, password, "")
 privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c"
 password := "1"
 value := 100000
-tx, err := api.UnStaking(value, privKeyFile, password, "")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+tx, err := api.UnStaking(nonce,value, privKeyFile, password, "")
 //0xf59ffa77c0ca97d286da23c35e703cab39148403bbd97fd0f283f803791696c6
 ```
 #### 6.Vote for candidateNodes,auto use all staking in your account,you can vote for at least one node and at most 10 nodes.
@@ -55,7 +58,8 @@ tx, err := api.UnStaking(value, privKeyFile, password, "")
 privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c"
 password := "1"
 toAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
-tx, _ := api.Vote(toAddress, privKeyFile, password, "")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+tx, _ := api.Vote(nonce,toAddress, privKeyFile, password, "")
 //0x90ccdf6def233f6d1484d46bb856c117cc24986b70f44715ee183269b7ad515a
 ```
 #### 7.Stake on a regular basis to earn income, the following block heights are optional:days(30、90、180、360、720、1080、1800、3600) * 86400 / 2 (block production interval)
@@ -64,35 +68,40 @@ privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10
 password := "1"
 value := 1000000000
 data := "1296000"
-tx, _ := api.TimeLimitedStaking(value, data, privKeyFile, password, "")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+tx, _ := api.TimeLimitedStaking(nonce,value, data, privKeyFile, password, "")
 //0x2372224df2530805f4fdfa35174f648218f66c7284ae94a129c5f59918a0d4c0
 ```
 #### 8.Receive unstaking amount,delay three days after unstaking of the application.
 ```
 privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c"
 password := "1"
-tx, _ := api.Receive(privKeyFile, password, "")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+tx, _ := api.Receive(nonce,privKeyFile, password, "")
 ```
 #### 9.Receive voting award,when you have voted and the last time you received the award is more than seven days, you can send the transaction.
 ```
 privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c"
 password := "1"
 toAddress := "0x957c9C2EE36D1eE7B07cFf6aC1Cdd465869D6Ef9"
-tx, _ := api.ReceiveVoteAward(toAddress, privKeyFile, password, "")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+tx, _ := api.ReceiveVoteAward(nonce,toAddress, privKeyFile, password, "")
 //0x9e25f3d6d0701c89e058e8b8fd0322b8518432b5e80a202236f4f125a4981152
 ```
 #### 10.When you have a lock record and have voted ,also the last time you received the award is more than seven days, you can send a transaction with the current lock record hash.
 ```
 privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c"
 password := "1"
-tx, _ := api.ReceiveLockedAward(privKeyFile, password,"")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+tx, _ := api.ReceiveLockedAward(nonce,privKeyFile, password,"")
 //0x2466a1a10363fbf758f0ae0df9dde11e8832a5858d6569a6f1e428b826cbb613
 ```
 #### 11.Send a reset transaction to receive the consumed resources once a day.
 ```
 privKeyFile := "$GOPATH/src/github.com/insight-chain/data5/keystore/UTC--2019-10-23T08-38-18.294495121Z--957370d3a7a3ffb3df1afd67f0078dce8f96873c"
 password := "1"
-tx, _ := api.Reset(privKeyFile, password,"")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+tx, _ := api.Reset(nonce,privKeyFile, password,"")
 ```
 #### 12.Create a new raw transaction.
 ```
@@ -101,7 +110,8 @@ password := "1"
 toAddress := "0x9568dbb7f09c38ee29322ccdedf657ec7e4cdd42"
 resPayerAddress := "0x953828E2639097f13e52C91339af771B0D0a2a53"  //Paying account
 value := 70000
-rawTx, _ := api.NewRawTransaction(toAddress, resPayerAddress, value, privKeyFile, password, "")
+nonce := api.GetNounce("0x957370d3a7a3ffb3df1afd67f0078dce8f96873c")
+rawTx, _ := api.NewRawTransaction(nonce,toAddress, resPayerAddress, value, privKeyFile, password, "")
 //f87a0d949568dbb7f09c38ee29322ccdedf657ec7e4cdd428301117080820731a0b5cc6ba08a5b1b327351771cc60342769c2fd2cbae97326a162cec36d2397d86a03d31624e14eda4961956a1e73b4901ef59040cd270995a6a4d42d4bf6cd7e2d501d894953828e2639097f13e52c91339af771b0d0a2a53808080
 ```
 #### 13.Sign the raw transaction.
@@ -155,4 +165,8 @@ if err != nil {
 ```
 txHash := "0x9c6ff8901553df714c8702b70bec8e9c901c5b54f874b194f57f59e7b4f29e61"
 	txReceipt, _ := api.GetTransactionReceiptByHash(txHash)
+```
+#### 20.Get nonce of an account.
+```
+nonce := api.GetNounce("0x954204e369e35950a64b11e717429903b9126bdd")
 ```
