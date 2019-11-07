@@ -166,7 +166,7 @@ if err != nil {
 txHash := "0x9c6ff8901553df714c8702b70bec8e9c901c5b54f874b194f57f59e7b4f29e61"
 	txReceipt, _ := api.GetTransactionReceiptByHash(txHash)
 ```
-#### 20.Get nonce of an account.
+#### 21.Get nonce of an account.
 ```
 nonce := api.GetNounce("0x954204e369e35950a64b11e717429903b9126bdd")
 ```
